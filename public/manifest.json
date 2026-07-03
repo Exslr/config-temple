@@ -86,9 +86,15 @@
             ]
           },
           {
-            "name": "config_ios.json",
-            "type": "file",
-            "path": "singbox/mobile/config_ios.json"
+            "name": "ios",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/mobile/ios/config.json"
+              }
+            ]
           }
         ]
       }
