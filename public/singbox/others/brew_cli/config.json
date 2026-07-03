@@ -1,0 +1,124 @@
+{
+  "log": {
+    "level": "error",
+    "timestamp": true,
+    "output": "/opt/homebrew/etc/sing-box/sing-box.log"
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_proxy",
+        "type": "https",
+        "server": "1.1.1.1",
+        "path": "/dns-query",
+        "detour": "Proxy"
+      },
+      {
+        "tag": "dns_ali",
+        "type": "https",
+        "server": "223.5.5.5",
+        "path": "/dns-query"
+      },
+      {
+        "tag": "dns_local",
+        "type": "local"
+      },
+      {
+        "type": "fakeip",
+        "tag": "fakeip",
+        "inet4_range": "198.18.0.0/15"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "Proxy",
+        "server": "dns_proxy"
+      },
+      {
+        "query_type": [
+          "A"
+        ],
+        "server": "fakeip"
+      }
+    ],
+    "final": "dns_proxy",
+    "strategy": "ipv4_only"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7890,
+      "set_system_proxy": false
+    }
+  ],
+  "outbounds": [
+    {
+        "type": "direct",
+        "tag": "direct"
+    },
+    {
+      "type": "selector",
+      "tag": "Proxy",
+      "interrupt_exist_connections": true,
+      "outbounds": [
+        "example 01",
+        "example 02"
+      ]
+    },
+    {"tag": "example 01", "type": "anytls", "min_idle_session": "你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
+    { "tag": "example 02", "type":"snell", "server":"你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
+    ],
+    "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "dns_ali",
+    "final": "Proxy",
+    "rules": [
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "port": 53
+          },
+          {
+            "protocol": "dns"
+          }
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "clash_mode": "direct",
+        "outbound": "direct"
+      },
+      {
+        "clash_mode": "Proxy",
+        "outbound": "Proxy"
+      }
+    ]
+  },
+  "experimental": {
+    "clash_api": {
+      "default_mode": "Rule"
+    },
+    "cache_file": {
+      "enabled": true,
+      "store_dns": true
+    }
+  },
+  "services": [
+    {
+      "type": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9090,
+      "access_control_allow_private_network": true,
+      "access_control_allow_origin": [
+        "http://sing-box-dashboard.sagernet.org/"
+      ]
+    }
+  ]
+}
