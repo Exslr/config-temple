@@ -1,0 +1,29 @@
+{
+  "surge": {
+    "name": "surge",
+    "type": "folder",
+    "children": []
+  },
+  "singbox": {
+    "name": "singbox",
+    "type": "folder",
+    "children": [
+      {
+        "name": "desktop",
+        "type": "folder",
+        "children": [
+          {
+            "name": "config_mac.json",
+            "type": "file",
+            "path": "singbox/desktop/config_mac.json"
+          },
+          {
+            "name": "config_win.json",
+            "type": "file",
+            "path": "singbox/desktop/config_win.json"
+          }
+        ]
+      }
+    ]
+  }
+}
