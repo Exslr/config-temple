@@ -111,9 +111,7 @@
           "steam@cn",
           "skip_proxy"
           "game_download",
-          "category-games@cn",
-          "ip_domestic",
-          "china_ip"
+          "category-games@cn"
         ],
         "server": "dns_ali"
       },
@@ -186,12 +184,12 @@
       "tag": "Proxy",
       "interrupt_exist_connections": true,
       "outbounds": [
-        "新加坡节点"
+        "新加坡节点",
         "美国节点",
         "香港节点",
         "欧洲节点"
       ],
-      "default": "澳洲节点"
+      "default": "新加坡节点"
     },
     {
       "type": "selector",
