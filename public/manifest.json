@@ -4,6 +4,17 @@
     "type": "folder",
     "children": [
       {
+        "name": "iOS",
+        "type": "folder",
+        "children": [
+          {
+            "name": "config.conf",
+            "type": "file",
+            "path": "surge/iOS/config.conf"
+          }
+        ]
+      },
+      {
         "name": "macOS",
         "type": "folder",
         "children": [
@@ -11,6 +22,17 @@
             "name": "config.conf",
             "type": "file",
             "path": "surge/macOS/config.conf"
+          }
+        ]
+      },
+      {
+        "name": "tvOS",
+        "type": "folder",
+        "children": [
+          {
+            "name": "config.conf",
+            "type": "file",
+            "path": "surge/tvOS/config.conf"
           }
         ]
       }
