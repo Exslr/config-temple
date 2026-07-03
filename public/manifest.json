@@ -99,9 +99,20 @@
         ]
       },
       {
-        "name": "tv",
+        "name": "others",
         "type": "folder",
         "children": [
+          {
+            "name": "brew_cli",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/others/brew_cli/config.json"
+              }
+            ]
+          },
           {
             "name": "tvos",
             "type": "folder",
@@ -109,7 +120,7 @@
               {
                 "name": "config.json",
                 "type": "file",
-                "path": "singbox/tv/tvos/config.json"
+                "path": "singbox/others/tvos/config.json"
               }
             ]
           }
