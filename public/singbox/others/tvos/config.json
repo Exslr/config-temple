@@ -109,7 +109,6 @@
         "rule_set": [
           "geosite-cn",
           "steam@cn",
-          "skip_proxy"
           "game_download",
           "category-games@cn"
         ],
@@ -284,7 +283,6 @@
       },
       {
         "rule_set":[
-          "skip_proxy",
           "bytedance"
         ],
         "outbound": "direct"
@@ -706,14 +704,6 @@
         "download_detour": "direct",
         "update_interval": "24h"
       },      
-      {
-        "tag": "skip_proxy",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/custom/skip_proxy.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
       {
         "tag": "geoip-cn",
         "type": "remote",
