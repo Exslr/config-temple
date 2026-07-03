@@ -26,13 +26,13 @@
         ]
       },
       {
-        "name": "tvOS",
+        "name": "tvos",
         "type": "folder",
         "children": [
           {
             "name": "config.conf",
             "type": "file",
-            "path": "surge/tvOS/config.conf"
+            "path": "surge/tvos/config.conf"
           }
         ]
       }
@@ -93,6 +93,23 @@
                 "name": "config.json",
                 "type": "file",
                 "path": "singbox/mobile/ios/config.json"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "tv",
+        "type": "folder",
+        "children": [
+          {
+            "name": "tvos",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/tv/tvos/config.json"
               }
             ]
           }
