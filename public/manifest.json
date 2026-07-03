@@ -2,7 +2,19 @@
   "surge": {
     "name": "surge",
     "type": "folder",
-    "children": []
+    "children": [
+      {
+        "name": "macOS",
+        "type": "folder",
+        "children": [
+          {
+            "name": "config.conf",
+            "type": "file",
+            "path": "surge/macOS/config.conf"
+          }
+        ]
+      }
+    ]
   },
   "singbox": {
     "name": "singbox",
