@@ -47,14 +47,26 @@
         "type": "folder",
         "children": [
           {
-            "name": "config_mac.json",
-            "type": "file",
-            "path": "singbox/desktop/config_mac.json"
+            "name": "macOS",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/desktop/macOS/config.json"
+              }
+            ]
           },
           {
-            "name": "config_win.json",
-            "type": "file",
-            "path": "singbox/desktop/config_win.json"
+            "name": "win",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/desktop/win/config.json"
+              }
+            ]
           }
         ]
       },
