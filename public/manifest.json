@@ -23,6 +23,22 @@
             "path": "singbox/desktop/config_win.json"
           }
         ]
+      },
+      {
+        "name": "mobile",
+        "type": "folder",
+        "children": [
+          {
+            "name": "config_andriod.json",
+            "type": "file",
+            "path": "singbox/mobile/config_andriod.json"
+          },
+          {
+            "name": "config_ios.json",
+            "type": "file",
+            "path": "singbox/mobile/config_ios.json"
+          }
+        ]
       }
     ]
   }
