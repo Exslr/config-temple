@@ -1,0 +1,59 @@
+name: Stamp build time into surge.html
+
+# ============================================================
+# 触发条件(trigger)
+# 只有下面 paths 列表里的文件夹/文件发生变化时才会触发这个 workflow。
+# 请把 <FILL_IN_YOUR_FOLDER_PATHS_HERE> 换成你要监测的实际路径,
+# 支持填写一个或多个,每行一条,示例:
+#
+#   paths:
+#     - "surge/**"
+#     - "singbox/**"
+#     - "mihomo/**"
+#
+# 注意:这里不要把 surge.html 本身写进监测路径里 ——
+# 因为这个 workflow 最终会去修改 surge.html 并提交回仓库,
+# 如果 surge.html 本身也在监测范围内,会导致这次提交又重新触发一次
+# workflow,变成自己触发自己的死循环。只要 surge.html 不在下面的
+# paths 列表中,这个问题就不会发生,不需要额外用 paths-ignore 处理。
+# ============================================================
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "surge/**"
+      
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stamp-build-time:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 生成当前推送时间(UTC)
+        id: time
+        run: echo "now=$(TZ='Australia/Perth' date +'%Y-%m-%d %H:%M AWST')" >> "$GITHUB_OUTPUT"
+
+      - name: 把时间写入 surge.html 的占位符
+        run: |
+          sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" surge.html 
+
+      - name: 提交并推送(仅当有变化时)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add surge.html
+          if git diff --cached --quiet; then
+            echo "surge.html 内容无变化,跳过提交"
+          else
+            git commit -m "chore: stamp build time into surge.html"
+            git push
+          fi
