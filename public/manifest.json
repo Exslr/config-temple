@@ -4,24 +4,24 @@
     "type": "folder",
     "children": [
       {
-        "name": "iOS",
+        "name": "ios",
         "type": "folder",
         "children": [
           {
             "name": "config.conf",
             "type": "file",
-            "path": "surge/iOS/config.conf"
+            "path": "surge/ios/config.conf"
           }
         ]
       },
       {
-        "name": "macOS",
+        "name": "mac",
         "type": "folder",
         "children": [
           {
             "name": "config.conf",
             "type": "file",
-            "path": "surge/macOS/config.conf"
+            "path": "surge/mac/config.conf"
           }
         ]
       },
