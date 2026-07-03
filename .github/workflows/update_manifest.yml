@@ -9,8 +9,8 @@ on:
     branches:
       - main
     paths:
-      - "public/surge/**"
-      - "public/singbox/**"
+      - "public/surge.html"
+      - "public/singbox.html"
 
   workflow_dispatch:
 
