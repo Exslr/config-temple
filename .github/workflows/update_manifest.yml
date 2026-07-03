@@ -1,0 +1,48 @@
+name: Update manifest.json
+
+# 只在 public/surge、public/singbox两个文件夹有变动时触发,
+# 避免改动 scripts/、.github/workflows/ 等其他文件时被无意义地触发。
+# manifest.json 本身的写入不在监听路径内,所以这个 workflow 不会自己触发自己,
+# 不存在死循环的风险。
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/surge/**"
+      - "public/singbox/**"
+
+  workflow_dispatch:
+
+# 需要写权限才能把生成的 manifest.json 提交回仓库
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行扫描脚本,生成 public/manifest.json
+        run: python3 scripts/generate_manifest.py
+
+      - name: 提交并推送 manifest.json(仅当有变化时)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/manifest.json
+          if git diff --cached --quiet; then
+            echo "manifest.json 内容无变化,跳过提交"
+          else
+            git commit -m "chore: update manifest.json [skip ci]"
+            git push
+          fi
