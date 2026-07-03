@@ -22,8 +22,8 @@ on:
     branches:
       - main
     paths:
-      - "public/singbox.html"
-      - "public/surge.html"
+      - 'public/singbox.html'
+      - 'public/surge.html'
       
   workflow_dispatch:
 
