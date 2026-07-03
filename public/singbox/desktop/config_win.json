@@ -107,16 +107,10 @@
       },
       {
         "rule_set": [
-          "direct_process",
-          "always_direct",
-          "game_download"
-        ],
-        "server": "dns_ali"
-      },
-      {
-        "rule_set": [
           "geosite-cn",
           "steam@cn",
+          "skip_proxy"
+          "game_download",
           "category-games@cn",
           "ip_domestic",
           "china_ip"
