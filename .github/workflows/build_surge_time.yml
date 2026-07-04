@@ -37,7 +37,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+                  
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
+      - name: 运行扫描脚本,生成 public/manifest.json
+        run: python3 scripts/generate_manifest.py
+        
       - name: 生成当前推送时间(UTC)
         id: time
         run: echo "now=$(TZ='Australia/Perth' date +'%Y-%m-%d %H:%M AWST')" >> "$GITHUB_OUTPUT"
@@ -50,29 +58,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/surge.html
+          git add public/surge.html public/manifest.json
           if git diff --cached --quiet; then
             echo "public/surge.html 内容无变化,跳过提交"
           else
-            git commit -m "chore: stamp build time into surge.html"
-            git push
-            
-      - name: 设置 Python 环境
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: 运行扫描脚本,生成 public/manifest.json
-        run: python3 scripts/generate_manifest.py
-
-      - name: 提交并推送 manifest.json(仅当有变化时)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/manifest.json
-          if git diff --cached --quiet; then
-            echo "manifest.json 内容无变化,跳过提交"
-          else
-            git commit -m "chore: update manifest.json [skip ci]"
+            git commit -m "chore: stamp build time into surge.html & update manifest.json [skip ci]"
             git push
           fi
