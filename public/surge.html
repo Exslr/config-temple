@@ -801,7 +801,7 @@
       return m ? m[1] : 'light';
     }
     function setThemeCookie(v) {
-      document.cookie = 'theme=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+      document.cookie = 'theme=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     function applyTheme(light) {
       body.setAttribute('data-theme', light ? 'light' : 'dark');
@@ -829,7 +829,7 @@
       return m ? m[1] : null;
     }
     function setSidebarCookie(v) {
-      document.cookie = 'sb=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+      document.cookie = 'sb=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
 
     function setPin(pin) {
@@ -880,7 +880,7 @@
       return m ? m[1] : null;
     }
     function setConfigSubCookie(v) {
-      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     const savedCfg = getConfigSubCookie();
     if (savedCfg === 'open' || (!savedCfg && /singbox|surge/.test(location.pathname))) {
