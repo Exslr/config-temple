@@ -223,10 +223,12 @@
   }
   .side-sub.open { max-height: 120px; }
   .side-sub-item {
-    display: block; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 12px;
     color: var(--ink-faint); text-decoration: none; padding: 6px 8px; border-radius: 8px;
     white-space: nowrap; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
   }
+  .side-sub-item img { width: 12px; height: 12px; flex-shrink: 0; object-fit: contain; }
   .sidebar.expanded .side-sub-item { opacity: 1; }
   .side-sub-item:hover { background: rgba(201,162,75,0.12); color: var(--ink); }
   .side-sub-item.active { color: var(--gold); }
@@ -328,7 +330,7 @@
     box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.7), inset 0 -6px 14px rgba(201,162,75,0.08), 0 22px 44px -16px var(--glass-shadow);
   }
   .config-card-foot {
-    display: flex; align-items: center; gap: 6px; margin-top: 1rem; padding-top: 0.9rem;
+    display: flex; align-items: center; gap: 12px; margin-top: 1rem; padding-top: 0.9rem;
     border-top: 1px solid var(--glass-edge-bottom);
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--link-color);
   }
@@ -396,7 +398,7 @@
     font-family: 'Courier New', monospace; font-weight: 700; font-size: 16px; color: var(--ink);
     overflow: hidden;
   }
-  .ruleset-logo img { width: 26px; height: 26px; object-fit: contain; }
+  .ruleset-logo img { width: 18px; height: 18px; object-fit: contain; }
   .ruleset-title { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.35rem; }
   .ruleset-desc { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-dim); line-height: 1.7; }
   .ruleset-desc code {
@@ -409,7 +411,7 @@
 
   .tree-node { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; }
   .tree-row {
-    display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 8px;
+    display: flex; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 8px;
     cursor: pointer; color: var(--ink-dim); transition: background 0.25s ease, color 0.25s ease;
     text-decoration: none;
   }
@@ -520,8 +522,8 @@
       </span>
     </a>
     <div class="side-sub" id="sideSub">
-      <a class="side-sub-item" id="subSingbox" href="https://config-t.exslr.io/singbox.html">sing-box</a>
-      <a class="side-sub-item active" id="subSurge" href="/">surge</a>
+      <a class="side-sub-item" id="subSingbox" href="https://config-t.exslr.io/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
+      <a class="side-sub-item active" id="subSurge" href="/"><img src="pic/surge.webp" alt="">surge</a>
     </div>
     <a class="side-item" href="http://sing-box-dashboard.sagernet.org" target="_blank">
       <span class="side-icon">📊</span><span class="side-text">dashboard</span>
@@ -563,7 +565,7 @@
           <div class="spec-highlight"></div>
           <div class="article-head">
             <div class="ruleset-logo">
-              <img src="/assets/logos/surge.png" alt="Surge" onerror="this.parentElement.textContent='S'">
+              <img src="pic/surge.webp" alt="Surge" onerror="this.parentElement.textContent='S'">
             </div>
             <div>
               <div class="article-title">Surge 配置教程</div>
