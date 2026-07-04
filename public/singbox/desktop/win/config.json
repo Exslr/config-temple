@@ -260,6 +260,7 @@
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "dns_ali",
+    "final": "Proxy"
     "rules": [
       {
         "type": "logical",
@@ -782,8 +783,7 @@
         "download_detour": "direct",
         "update_interval": "24h"
       }
-    ],
-    "final": "Proxy"
+    ]
   },
   "experimental": {
     "clash_api": {
