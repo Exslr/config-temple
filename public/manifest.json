@@ -114,6 +114,17 @@
             ]
           },
           {
+            "name": "cli",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/others/cli/config.json"
+              }
+            ]
+          },
+          {
             "name": "tvos",
             "type": "folder",
             "children": [
