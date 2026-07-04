@@ -43,6 +43,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 运行扫描脚本,生成 public/manifest.json
+        run: python3 scripts/generate_manifest.py
+        
       - name: 生成当前推送时间(UTC)
         id: time
         run: echo "now=$(TZ='Australia/Perth' date +'%Y-%m-%d %H:%M AWST')" >> "$GITHUB_OUTPUT"
@@ -50,9 +53,6 @@ jobs:
       - name: 把时间写入 singbox.html 的占位符
         run: |
           sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/singbox.html 
-
-      - name: 运行扫描脚本,生成 public/manifest.json
-        run: python3 scripts/generate_manifest.py
 
       - name: 提交并推送(仅当有变化时)
         run: |
