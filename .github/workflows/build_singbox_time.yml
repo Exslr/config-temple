@@ -56,7 +56,16 @@ jobs:
           else
             git commit -m "chore: stamp build time into singbox.html"
             git push
+            fi
             
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: 设置 Python 环境
         uses: actions/setup-python@v5
         with:
