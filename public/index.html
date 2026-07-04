@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exslr | Config Template Pages - temple configs for 3 mainstream kernel</title>
   <link rel="icon" type="image/svg+xml" href="pic/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     /* ===== 冷白 + 鎏金主题(light) ===== */
@@ -70,7 +67,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Inter', -apple-system, "PingFang SC", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--ink);
@@ -88,21 +85,6 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-
-  .deco-line {
-    position: fixed; top: 0; bottom: 0; width: 1px;
-    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gold) 55%, transparent) 30%, color-mix(in srgb, var(--gold-bright) 45%, transparent) 70%, transparent);
-    opacity: var(--line-op); z-index: 1; pointer-events: none;
-  }
-  .deco-line.left { left: 6%; }
-  .deco-line.right { right: 6%; }
-  .deco-line::after {
-    content: ""; position: absolute; left: -1.5px; width: 4px; height: 60px;
-    background: var(--gold); filter: blur(6px); border-radius: 4px;
-    animation: travel 10s linear infinite; opacity: 0.75;
-  }
-  .deco-line.right::after { animation-duration: 13s; animation-direction: reverse; background: var(--gold-bright); }
-  @keyframes travel { 0% { top: -10%; } 100% { top: 110%; } }
 
   .liquid-glass {
     position: relative;
@@ -147,18 +129,29 @@
 
   .navbar {
     position: fixed; top: 0.6rem;
-    left: calc(0.6rem + var(--sw) + 12px);
-    right: calc(0.6rem + 12px);
+    left: 0.6rem; right: 0.6rem;
     z-index: 30;
     display: flex; align-items: center; gap: 0.6rem;
     padding: 0.7rem 1.1rem; border-radius: 999px;
-    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
     animation: rise 0.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .navbar-brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); flex-shrink: 0;
+  }
+  .navbar-brand-mark {
+    width: 28px; height: 28px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .navbar-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+  .navbar-brand-text {
+    font-family: 'Courier New', monospace; font-weight: 700; font-size: 14px;
+    white-space: nowrap;
   }
   .nav-spacer { flex: 1; }
   .nav-links { display: flex; align-items: center; gap: 4px; }
   .nav-link {
-    position: relative; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.3px;
+    position: relative; font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.3px;
     text-decoration: none; padding: 7px 13px; border-radius: 999px;
     cursor: pointer;
   }
@@ -179,8 +172,14 @@
   .nav-toggle:hover { transform: scale(1.1) rotate(-8deg); }
   .nav-toggle:active { transform: scale(0.9) rotate(4deg); }
 
+  /* ripple elements — preset overflow so ::after decorations aren't clipped */
+  .navbar-brand, .nav-link, .nav-home, .nav-toggle, .side-item, .hamburger-mini {
+    overflow: hidden;
+  }
+
   .sidebar {
-    position: fixed; top: 0.6rem; bottom: 1rem; left: 0.6rem; z-index: 30;
+    position: fixed; top: 5.1rem; bottom: 1rem; left: 0.6rem;
+    z-index: 30;
     width: var(--sw); border-radius: 24px; padding: 1.1rem 0.5rem;
     display: flex; flex-direction: column; gap: 4px;
     transition: width 0.28s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease;
@@ -188,17 +187,8 @@
   }
   .sidebar.expanded { box-shadow: 0 20px 50px -14px var(--glass-shadow), inset 0 1.5px 1px rgba(255,255,255,0.6); }
 
-  .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--glass-edge-bottom); cursor: pointer; text-decoration: none; color: var(--ink); }
-  .sidebar-brand-mark {
-    width: 28px; height: 28px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .sidebar-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .sidebar-brand-text { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity 0.25s ease; }
-  .sidebar.expanded .sidebar-brand-text { opacity: 1; }
-
   .sidebar-label {
-    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; letter-spacing: 1.5px;
     color: var(--ink-faint); text-transform: uppercase; padding: 0 10px; margin-bottom: 4px;
     white-space: nowrap; opacity: 0; transition: opacity 0.3s ease 0.1s;
   }
@@ -213,7 +203,7 @@
   .side-item:hover { background: rgba(201,162,75,0.14); color: var(--ink); }
   .side-item.active { background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 22%, transparent), color-mix(in srgb, var(--gold-bright) 16%, transparent)); color: var(--ink); }
   .side-icon { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-  .side-text { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; opacity: 0; transition: opacity 0.25s ease; }
+  .side-text { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; opacity: 0; transition: opacity 0.25s ease; }
   .sidebar.expanded .side-text { opacity: 1; }
   .side-item.add-more { color: var(--ink-faint); border: 1px dashed var(--glass-edge-bottom); }
 
@@ -233,7 +223,7 @@
   }
   .side-sub.open { max-height: 120px; }
   .side-sub-item {
-    display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    display: block; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px;
     color: var(--ink-faint); text-decoration: none; padding: 6px 8px; border-radius: 8px;
     white-space: nowrap; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
   }
@@ -262,7 +252,7 @@
     animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) both; box-shadow: 0 12px 28px -10px var(--glass-shadow);
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .id-text { font-family: 'Space Mono', monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.9rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
+  .id-text { font-family: 'Courier New', monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.9rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
 
   .github-link {
     display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
@@ -294,10 +284,10 @@
     filter: brightness(1) saturate(0.85);
   }
   .card:hover .card-icon { transform: translateZ(38px) scale(1.08) rotate(-4deg); filter: brightness(1.06) saturate(0.95); }
-  .card-title { font-family: 'Space Mono', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.45rem; transform: translateZ(20px); }
-  .card-desc { font-size: 13.5px; color: var(--ink-dim); line-height: 1.65; margin-bottom: 1.2rem; transform: translateZ(14px); font-family: 'Noto Sans SC', 'Inter', sans-serif; font-weight: 700; }
+  .card-title { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.45rem; transform: translateZ(20px); }
+  .card-desc { font-size: 13.5px; color: var(--ink-dim); line-height: 1.65; margin-bottom: 1.2rem; transform: translateZ(14px); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
   .card-btn {
-    display: inline-flex; align-items: center; gap: 6px; font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    display: inline-flex; align-items: center; gap: 6px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     font-size: 12.5px; font-weight: 700; color: var(--link-color); text-decoration: none; position: relative;
     transform: translateZ(20px); padding: 4px 0;
   }
@@ -311,12 +301,12 @@
   .card-btn:hover::after { transform: scaleX(1); }
 
   .stack-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 2.6rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
-  .stack-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); }
+  .stack-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; color: var(--ink-dim); }
 
   /* ===== ruleset 页面专属样式 ===== */
   .page-header { text-align: center; margin-bottom: 2.4rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) both; }
-  .page-title { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; margin-bottom: 0.6rem; color: var(--gold-deep); }
-  .page-sub { font-family: 'Noto Sans SC', 'Inter', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-dim); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+  .page-title { font-family: 'Courier New', monospace; font-size: 28px; font-weight: 700; margin-bottom: 0.6rem; color: var(--gold-deep); }
+  .page-sub { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-dim); max-width: 480px; margin: 0 auto; line-height: 1.7; }
   .page-sub-link { color: var(--link-color); text-decoration: underline; }
 
   .ruleset-list { display: flex; flex-direction: column; gap: 1.2rem; }
@@ -340,7 +330,7 @@
   .config-card-foot {
     margin-top: 1rem; padding-top: 0.9rem;
     border-top: 1px solid var(--glass-edge-bottom);
-    font-family: 'Noto Sans SC', 'Inter', sans-serif; font-weight: 700; font-size: 12.5px;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px;
   }
   .config-card-foot-text { position: relative; display: inline-flex; align-items: center; gap: 6px; }
   .config-card-foot-text::after {
@@ -364,21 +354,21 @@
     background: linear-gradient(150deg, var(--icon-stop-1) 0%, var(--icon-stop-2) 30%, var(--icon-stop-3) 50%, var(--icon-stop-4) 75%, var(--icon-stop-5) 100%);
     display: flex; align-items: center; justify-content: center;
     box-shadow: inset 0 1px 1px rgba(255,250,238,0.4), inset 0 -2px 3px rgba(60,50,30,0.25);
-    font-family: 'Space Mono', monospace; font-weight: 700; font-size: 16px; color: var(--ink);
+    font-family: 'Courier New', monospace; font-weight: 700; font-size: 16px; color: var(--ink);
     overflow: hidden;
   }
   .ruleset-logo img { width: 26px; height: 26px; object-fit: contain; }
-  .ruleset-title { font-family: 'Space Mono', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.35rem; }
-  .ruleset-desc { font-family: 'Noto Sans SC', 'Inter', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-dim); line-height: 1.7; }
+  .ruleset-title { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.35rem; }
+  .ruleset-desc { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-dim); line-height: 1.7; }
   .ruleset-desc code {
-    font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 11.5px;
+    font-family: 'Consolas', 'Courier New', monospace; font-weight: 400; font-size: 11.5px;
     background: rgba(201,162,75,0.14); padding: 1px 5px; border-radius: 4px; color: var(--link-color);
   }
 
   .tree-container { border-top: 1px solid var(--glass-edge-bottom); padding-top: 0.8rem; }
-  .tree-loading { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-faint); padding: 0.4rem 0; }
+  .tree-loading { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; color: var(--ink-faint); padding: 0.4rem 0; }
 
-  .tree-node { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  .tree-node { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; }
   .tree-row {
     display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 8px;
     cursor: pointer; color: var(--ink-dim); transition: background 0.25s ease, color 0.25s ease;
@@ -400,23 +390,67 @@
   .tree-file .tree-row { padding-left: 6px; }
   .tree-file .tree-chevron { visibility: hidden; }
 
-  .hint { text-align: center; margin-top: 1.6rem; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3px; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s both; }
+  .hint { text-align: center; margin-top: 1.6rem; font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3px; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s both; }
   .site-disclaimer {
     max-width: 520px; margin: 2.4rem auto 0; padding-top: 1.4rem;
     border-top: 1px solid var(--glass-edge-bottom);
-    font-family: 'Noto Sans SC', 'Inter', sans-serif; font-size: 10.5px; line-height: 1.85;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 10.5px; line-height: 1.85;
     color: var(--ink-faint); text-align: center;
   }
   .site-disclaimer strong { color: var(--ink-dim); font-weight: 700; }
   .build-time {
     text-align: center; margin-top: 1.6rem;
-    font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-faint); letter-spacing: 0.2px;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 9px; color: var(--ink-faint); letter-spacing: 0.2px;
   }
 
   #homeView { display: block; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 767px) {
     .nav-links .nav-link { padding: 7px 9px; font-size: 11.5px; }
+    .navbar-brand-text { display: none; }
+
+    .main-shell { margin-left: 0 !important; }
+    body.pinned .main-shell { margin-left: 0 !important; }
+
+    .sidebar {
+      transform: translateX(calc(-100% - 1.2rem));
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease;
+      width: 200px;
+      box-shadow: 0 20px 50px -14px var(--glass-shadow);
+    }
+    .sidebar.mobile-open {
+      transform: translateX(0);
+    }
+
+    .sidebar-toggle-float {
+      display: flex;
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 31;
+      width: 22px; height: 44px;
+      border-radius: 0 11px 11px 0;
+      background: var(--glass-fill);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-edge-top);
+      border-left: none;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+      transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .sidebar-toggle-float.shifted {
+      left: calc(0.6rem + 200px);
+    }
+
+    .hamburger-mini { display: none; }
+    .sidebar.mobile-open .hamburger-mini { display: flex; }
+  }
+
+  @media (min-width: 768px) {
+    .sidebar-toggle-float { display: none; }
   }
 </style>
 </head>
@@ -432,14 +466,7 @@
 
   <canvas id="bgCanvas"></canvas>
   <div class="grain"></div>
-  <div class="deco-line left"></div>
-  <div class="deco-line right"></div>
-
   <div class="sidebar liquid-glass" id="sidebar">
-    <a class="sidebar-brand" href="https://exslr.io">
-      <div class="sidebar-brand-mark"><img src="/pic/exslr_logo.webp" alt="exslr"></div>
-      <div class="sidebar-brand-text grad-text">exslr</div>
-    </a>
     <div class="sidebar-label">sites</div>
     <a class="side-item" id="sideHome" href="https://exslr.io">
       <span class="side-icon">🏠</span><span class="side-text">home</span>
@@ -447,7 +474,7 @@
     <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.io">
       <span class="side-icon">📋</span><span class="side-text">ruleset</span>
     </a>
-    <a class="side-item active" id="sideConfig" href="https://config-t.exslr.io">
+    <a class="side-item active" id="sideConfig" href="/">
       <span class="side-icon">⚙️</span><span class="side-text">config</span>
       <span class="side-chevron" onclick="toggleConfigSub(event)">
         <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg>
@@ -468,10 +495,19 @@
     </div>
   </div>
 
+  <!-- mobile floating toggle arrow -->
+  <div class="sidebar-toggle-float" id="mobileSbToggle" onclick="toggleMobileSidebar()">
+    <svg id="mobileSbArrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>
+  </div>
+
   <div class="navbar liquid-glass" id="navbar">
+    <a class="navbar-brand" href="https://exslr.io">
+      <div class="navbar-brand-mark"><img src="/pic/exslr_logo.webp" alt="exslr"></div>
+      <div class="navbar-brand-text grad-text">exslr</div>
+    </a>
     <div class="nav-links">
-      <a class="nav-link grad-text" id="linkConfig" href="https://config-t.exslr.io">config</a>
-      <a class="nav-link active grad-text" id="linkRuleset" href="https://ruleset.exslr.io">ruleset</a>
+      <a class="nav-link active grad-text" id="linkConfig" href="/">config</a>
+      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.io">ruleset</a>
     </div>
     <div class="nav-spacer"></div>
     <a class="nav-home" href="https://exslr.io"><span>🏠</span></a>
@@ -672,12 +708,27 @@
     const body = document.body;
     const toggle = document.getElementById('themeToggle');
     const icon = document.getElementById('themeIcon');
+    // cookie-based theme persistence — shared across *.exslr.io subdomains
+    function getThemeCookie() {
+      const m = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+      return m ? m[1] : 'light';
+    }
+    function setThemeCookie(v) {
+      document.cookie = 'theme=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+    }
+    function applyTheme(light) {
+      body.setAttribute('data-theme', light ? 'light' : 'dark');
+      icon.textContent = light ? '☀️' : '🌙';
+      if (window.setBgDark) window.setBgDark(!light);
+    }
+    // init from cookie on page load
+    applyTheme(getThemeCookie() === 'light');
+
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isLight = body.getAttribute('data-theme') === 'light';
-      body.setAttribute('data-theme', isLight ? 'dark' : 'light');
-      icon.textContent = isLight ? '🌙' : '☀️';
-      if (window.setBgDark) window.setBgDark(isLight);
+      applyTheme(!isLight);
+      setThemeCookie(isLight ? 'dark' : 'light');
     });
 
     const sidebar = document.getElementById('sidebar');
@@ -685,15 +736,55 @@
     const hamburger = document.getElementById('hamburger');
     let isPinned = false;
 
-    // 侧边栏宽度与导航栏位置现在都由同一个 CSS 变量 --sw(挂在 body.pinned 类上)驱动,
-    // 点击的一瞬间两者的 CSS transition 在同一帧被同时触发,天然同步,不再需要 JS 读取位置反推
-    function togglePin() {
-      isPinned = !isPinned;
+    // sidebar state cookie — shared across *.exslr.io subdomains
+    function getSidebarCookie() {
+      const m = document.cookie.match(/(?:^|;\s*)sb=([^;]*)/);
+      return m ? m[1] : null;
+    }
+    function setSidebarCookie(v) {
+      document.cookie = 'sb=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+    }
+
+    function setPin(pin) {
+      if (pin === isPinned) return;
+      isPinned = pin;
       document.body.classList.toggle('pinned', isPinned);
       sidebar.classList.toggle('expanded', isPinned);
       mainShell.classList.toggle('pinned-shell', isPinned);
       hamburger.classList.toggle('pinned', isPinned);
+      setSidebarCookie(isPinned ? 'expanded' : 'collapsed');
     }
+    function togglePin() {
+      if (window.innerWidth < 768 && sidebar.classList.contains('mobile-open')) {
+        toggleMobileSidebar();
+        return;
+      }
+      setPin(!isPinned);
+    }
+
+    // init: saved state > media query default
+    const saved = getSidebarCookie();
+    if (saved === 'expanded') { setPin(true); }
+    else if (saved !== 'collapsed' && window.matchMedia('(min-width: 768px)').matches) { setPin(true); }
+
+    const mobileSbToggle = document.getElementById('mobileSbToggle');
+    const mobileSbArrow = document.getElementById('mobileSbArrow');
+    function toggleMobileSidebar() {
+      const open = !sidebar.classList.contains('mobile-open');
+      sidebar.classList.toggle('mobile-open', open);
+      sidebar.classList.toggle('expanded', open);
+      hamburger.classList.toggle('pinned', open);
+      mobileSbToggle.classList.toggle('shifted', open);
+      mobileSbArrow.innerHTML = open
+        ? '<path d="M10 3l-5 5 5 5"/>'
+        : '<path d="M6 3l5 5-5 5"/>';
+    }
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth >= 768) return;
+      if (!sidebar.contains(e.target) && e.target !== mobileSbToggle && !mobileSbToggle.contains(e.target) && sidebar.classList.contains('mobile-open')) {
+        toggleMobileSidebar();
+      }
+    });
 
     function toggleConfigSub(event) {
       event.preventDefault();
@@ -732,11 +823,10 @@
       card.addEventListener('mouseup', () => { card.style.transition = 'transform 0.12s ease-out'; });
     });
 
-    document.querySelectorAll('.card-btn, .github-link, .nav-toggle, .nav-home, .nav-link, .side-item, .hamburger-mini, .sidebar-brand').forEach(el => {
+    document.querySelectorAll('.card-btn, .github-link, .navbar-brand, .nav-toggle, .nav-home, .nav-link, .side-item, .hamburger-mini').forEach(el => {
       el.addEventListener('click', function(e) {
         const computedPos = getComputedStyle(this).position;
         if (computedPos === 'static') { this.style.position = 'relative'; }
-        this.style.overflow = this.style.overflow || 'hidden';
 
         const ripple = document.createElement('span');
         const rect = this.getBoundingClientRect();
