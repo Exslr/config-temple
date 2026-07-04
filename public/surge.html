@@ -872,11 +872,27 @@
       }
     });
 
+    const sideSub = document.getElementById('sideSub');
+    const sideChevron = document.querySelector('.side-chevron');
+    function getConfigSubCookie() {
+      const m = document.cookie.match(/(?:^|;\s*)cfgsub=([^;]*)/);
+      return m ? m[1] : null;
+    }
+    function setConfigSubCookie(v) {
+      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+    }
+    const savedCfg = getConfigSubCookie();
+    if (savedCfg === 'open' || (!savedCfg && /singbox|surge/.test(location.pathname))) {
+      sideSub.classList.add('open');
+      if (sideChevron) sideChevron.classList.add('open');
+    }
+
     function toggleConfigSub(event) {
       event.preventDefault();
       event.stopPropagation();
-      document.getElementById('sideSub').classList.toggle('open');
+      sideSub.classList.toggle('open');
       event.currentTarget.classList.toggle('open');
+      setConfigSubCookie(sideSub.classList.contains('open') ? 'open' : 'closed');
     }
 
     document.querySelectorAll('.liquid-glass').forEach(el => {
