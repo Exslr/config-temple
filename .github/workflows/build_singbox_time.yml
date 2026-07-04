@@ -53,12 +53,13 @@ jobs:
       - name: 把时间写入 singbox.html 的占位符
         run: |
           sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/singbox.html 
+          sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/index.html 
 
       - name: 提交并推送(仅当有变化时)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/singbox.html public/manifest.json
+          git add public/singbox.html public/index.html public/manifest.json
           if git diff --cached --quiet; then
             echo "public/singbox.html 内容无变化,跳过提交"
           else
