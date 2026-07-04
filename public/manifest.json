@@ -107,9 +107,9 @@
             "type": "folder",
             "children": [
               {
-                "name": "config.json",
+                "name": "config_global.json",
                 "type": "file",
-                "path": "singbox/others/cli/config.json"
+                "path": "singbox/others/cli/config_global.json"
               },
               {
                 "name": "config_rule.json",
