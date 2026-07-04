@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exslr | Config Template Pages - temple configs for 3 mainstream kernel</title>
+  <title>Exslr | Ruleset Page - rule sets for 3 mainstream kernel</title>
   <link rel="icon" type="image/svg+xml" href="pic/favicon.svg">
 <style>
   :root {
-    /* ===== 冷白 + 鎏金主题(light) ===== */
     --bg-0: #eef1f4;
     --bg-1: #e3e8ed;
     --gold-deep: #6b4f18;
@@ -35,7 +34,6 @@
   }
 
   [data-theme="dark"] {
-    /* ===== 偏暖深灰 + 鎏金主题(dark) ===== */
     --bg-0: #262521;
     --bg-1: #302f29;
     --gold-deep: #4a3610;
@@ -55,7 +53,6 @@
     --line-op: 0.32;
     --grain-op: 0.06;
 
-    /* 图标底色在暗色模式下调暗、调柔和,避免过于显眼 */
     --icon-stop-1: #4a4230;
     --icon-stop-2: #5c5238;
     --icon-stop-3: #6b6042;
@@ -78,7 +75,6 @@
 
   #bgCanvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
 
-  /* 磨砂颗粒层,叠加在 WebGL 背景之上,制造哑光质感 */
   .grain {
     position: fixed; inset: 0; z-index: 1; pointer-events: none;
     opacity: var(--grain-op);
@@ -113,7 +109,6 @@
   }
   .liquid-glass:hover .spec-highlight { opacity: 1; }
 
-  /* 鎏金渐变文字:深棕金 → 亮金 → 近白高光 → 亮金 → 深棕金,循环流动 */
   .grad-text {
     background: linear-gradient(100deg,
       var(--gold-deep) 0%, var(--gold) 22%, var(--gold-highlight) 42%,
@@ -273,7 +268,6 @@
   .card:nth-child(3) { animation-delay: 0.42s; }
   .card:hover { box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.7), inset 0 -6px 14px rgba(201,162,75,0.08), 0 26px 50px -16px var(--glass-shadow); }
 
-  /* 淡淡的香槟金属质感,与背景丝带的淡度保持一致 */
   .card-icon {
     width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(150deg, var(--icon-stop-1) 0%, var(--icon-stop-2) 30%, var(--icon-stop-3) 50%, var(--icon-stop-4) 75%, var(--icon-stop-5) 100%);
@@ -303,7 +297,6 @@
   .stack-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 2.6rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
   .stack-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; color: var(--ink-dim); }
 
-  /* ===== ruleset 页面专属样式 ===== */
   .page-header { text-align: center; margin-bottom: 2.4rem; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) both; }
   .page-title { font-family: 'Courier New', monospace; font-size: 28px; font-weight: 700; margin-bottom: 0.6rem; color: var(--gold-deep); }
   .page-sub { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-dim); max-width: 480px; margin: 0 auto; line-height: 1.7; }
@@ -318,35 +311,6 @@
   .ruleset-list .ruleset-card:nth-child(1) { animation-delay: 0.1s; }
   .ruleset-list .ruleset-card:nth-child(2) { animation-delay: 0.18s; }
   .ruleset-list .ruleset-card:nth-child(3) { animation-delay: 0.26s; }
-
-  .config-card {
-    display: block; text-decoration: none; color: inherit;
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
-  }
-  .config-card:hover {
-    transform: translateY(-4px);
-    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.7), inset 0 -6px 14px rgba(201,162,75,0.08), 0 22px 44px -16px var(--glass-shadow);
-  }
-  .config-card-foot {
-    margin-top: 1rem; padding-top: 0.9rem;
-    border-top: 1px solid var(--glass-edge-bottom);
-    font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px;
-  }
-  .config-card-foot-text { position: relative; display: inline-flex; align-items: center; gap: 6px; }
-  .config-card-foot-text::after {
-    content: ""; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1.5px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-    transform: scaleX(0); transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
-  }
-  .config-card:hover .config-card-foot-text::after { transform: scaleX(1); }
-  .config-card-foot-text .arrow { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
-  .config-card:hover .config-card-foot-text .arrow { transform: translateX(5px); }
-
-  /* 暂无配置的卡片:整卡不可点击,底部提示用低调的静态文字 */
-  .config-card-foot.disabled { color: var(--ink-faint); }
-  .config-card-disabled { cursor: default; }
-  .config-card-disabled:hover { transform: none; box-shadow: none; }
 
   .ruleset-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.1rem; }
   .ruleset-logo {
@@ -391,17 +355,17 @@
   .tree-file .tree-chevron { visibility: hidden; }
 
   .hint { text-align: center; margin-top: 1.6rem; font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3px; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s both; }
+  .build-time {
+    text-align: center; margin-top: 1.6rem;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 9px; color: var(--ink-faint); letter-spacing: 0.2px;
+  }
   .site-disclaimer {
-    max-width: 520px; margin: 2.4rem auto 0; padding-top: 1.4rem;
+    max-width: 520px; margin: 0.6rem auto 0; padding-top: 1.4rem;
     border-top: 1px solid var(--glass-edge-bottom);
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 10.5px; line-height: 1.85;
     color: var(--ink-faint); text-align: center;
   }
   .site-disclaimer strong { color: var(--ink-dim); font-weight: 700; }
-  .build-time {
-    text-align: center; margin-top: 1.6rem;
-    font-family: 'Consolas', 'Courier New', monospace; font-size: 9px; color: var(--ink-faint); letter-spacing: 0.2px;
-  }
 
   #homeView { display: block; }
 
@@ -471,10 +435,10 @@
     <a class="side-item" id="sideHome" href="https://exslr.io">
       <span class="side-icon">🏠</span><span class="side-text">home</span>
     </a>
-    <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.io">
+    <a class="side-item active" id="sideRuleset" href="/">
       <span class="side-icon">📋</span><span class="side-text">ruleset</span>
     </a>
-    <a class="side-item active" id="sideConfig" href="/">
+    <a class="side-item" id="sideConfig" href="https://config-t.exslr.io">
       <span class="side-icon">⚙️</span><span class="side-text">config</span>
       <span class="side-chevron" onclick="toggleConfigSub(event)">
         <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg>
@@ -506,8 +470,8 @@
       <div class="navbar-brand-text grad-text">exslr</div>
     </a>
     <div class="nav-links">
-      <a class="nav-link active grad-text" id="linkConfig" href="/">config</a>
-      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.io">ruleset</a>
+      <a class="nav-link grad-text" id="linkConfig" href="https://config-t.exslr.io">config</a>
+      <a class="nav-link active grad-text" id="linkRuleset" href="/">ruleset</a>
     </div>
     <div class="nav-spacer"></div>
     <a class="nav-home" href="https://exslr.io"><span>🏠</span></a>
@@ -519,13 +483,13 @@
 
       <div id="homeView">
         <div class="page-header">
-          <div class="page-title">Config Template</div>
-          <p class="page-sub">Surge、sing-box 与 Clash Mihomo 的完整配置示例,附带详细教程与说明。</p>
+          <div class="page-title">Ruleset</div>
+          <p class="page-sub">由<a href="https://skk.moe/" class="page-sub-link">Sukka's</a>以及<a href="https://github.com/MetaCubeX" class="page-sub-link">MetaCubeX</a>的规则整合而来。适配Sing-box、Surge、Mihomo(Clash)的分流规则集。具体使用方式见 <a href="https://config-t.exslr.io" class="page-sub-link">Config 示例</a>。</p>
         </div>
 
         <div class="ruleset-list">
 
-          <a class="ruleset-card liquid-glass config-card" href="singbox.html">
+          <div class="ruleset-card liquid-glass">
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
@@ -533,15 +497,15 @@
               </div>
               <div>
                 <div class="ruleset-title">Sing-box</div>
-                <p class="ruleset-desc">跨平台的通用代理内核,支持电脑端(macOS/Windows)、手机端(iOS/Android)及 tvOS 版本。 配置涵盖 DNS、Inbounds、Outbounds、Route(Rule / Rule-set)以及其他杂项。</p>
+                <p class="ruleset-desc">跨平台的通用代理内核。引用方式:在 <code>route.rule_set</code> 中添加 <code>type: remote</code>,和<code>url</code> 指向对应规则文件链接，将在 <code>source</code>和 <code>binary</code>应填入配置文件对应的字段：<code>format</code>。</p>
               </div>
             </div>
-            <div class="config-card-foot">
-              <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
+            <div class="tree-container" id="tree-singbox" data-source="singbox">
+              <div class="tree-loading">加载中…</div>
             </div>
-          </a>
+          </div>
 
-          <a class="ruleset-card liquid-glass config-card" href="surge.html">
+          <div class="ruleset-card liquid-glass">
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
@@ -549,38 +513,38 @@
               </div>
               <div>
                 <div class="ruleset-title">Surge</div>
-                <p class="ruleset-desc">运行于 iOS、macOS、tvOS 的网络调试与代理工具。配置涵盖 General、Proxy / Proxy Group、Rule 等模块。</p>
+                <p class="ruleset-desc">运行于 iOS / macOS 的网络调试与代理工具。引用方式:在配置文件的 <code>[Rule]</code> 段落中使用 <code>RULE-SET,规则集链接,策略组</code> 引入对应规则文件。</p>
               </div>
             </div>
-            <div class="config-card-foot">
-              <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
+            <div class="tree-container" id="tree-surge" data-source="surge">
+              <div class="tree-loading">加载中…</div>
             </div>
-          </a>
+          </div>
 
-          <div class="ruleset-card liquid-glass config-card-disabled">
+          <div class="ruleset-card liquid-glass">
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
-                <img src="/assets/logos/mihomo.png" alt="Clash Mihomo" onerror="this.parentElement.textContent='M'">
+                <img src="/assets/logos/mihomo.png" alt="Mihomo" onerror="this.parentElement.textContent='M'">
               </div>
               <div>
-                <div class="ruleset-title">Clash Mihomo</div>
-                <p class="ruleset-desc">兼容 Clash 规则格式的跨平台代理内核(Clash Meta 分支)。</p>
+                <div class="ruleset-title">Mihomo</div>
+                <p class="ruleset-desc">兼容 Clash 规则格式的内核。引用方式:在 <code>rule-providers</code> 中配置 <code>url</code> 指向对应规则文件,再于 <code>rules</code> 中引用对应 provider 名称。</p>
               </div>
             </div>
-            <div class="config-card-foot disabled">
-              暂无配置
+            <div class="tree-container" id="tree-mihomo" data-source="mihomo">
+              <div class="tree-loading">加载中…</div>
             </div>
           </div>
 
         </div>
 
-        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-04 08:34 AWST</span></div>
-        
+        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-04 07:29 AWST</span></div>
+
         <div class="site-disclaimer">
           <strong>免责声明(Disclaimer)</strong><br>
-          本站提供的规则集(ruleset)与配置示例(config examples)仅用于个人学习、技术研究与交流目的,不构成任何形式的服务承诺或安全保证。请遵守所在地区的相关法律法规,不得将本站内容用于任何非法用途。因使用或无法使用本站内容而产生的任何直接或间接损失,均由使用者自行承担,本站不承担任何责任。<br><br>
-          本站部分内容基于开源项目(open source projects)构建,包括但不限于 sing-box、Surge、Mihomo 等生态,在此感谢相关开源社区与开发者的贡献。各开源项目版权归其原作者所有,遵循各自项目的许可证(license)条款。
+          本站提供的规则集(ruleset)与配置示例(config template)仅用于个人学习、技术研究与交流目的,不构成任何形式的服务承诺或安全保证。请遵守所在地区的相关法律法规,不得将本站内容用于任何非法用途。因使用或无法使用本站内容而产生的任何直接或间接损失,均由使用者自行承担,本站不承担任何责任。<br><br>
+          本站部分内容基于开源项目(open source projects)构建,包括但不限于 sing-box、Surge、Mihomo 等生态,在此感谢相关开源社区与开发者的贡献。站内多数规则集内容参考、转换自 <a href="https://ruleset.skk.moe" target="_blank" rel="noopener" style="color: var(--link-color);">Sukka's Ruleset</a> 与 <a href="https://github.com/MetaCubeX" target="_blank" rel="noopener" style="color: var(--link-color);">MetaCubeX</a> 相关规则,在此一并致谢,各开源项目版权归其原作者所有,遵循各自项目的许可证(license)条款。
         </div>
       </div>
 
@@ -588,7 +552,6 @@
   </div>
 
   <script>
-    /* ================= WebGL 流动鎏金丝带背景 ================= */
     (function() {
       const canvas = document.getElementById('bgCanvas');
       const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
@@ -613,7 +576,6 @@
         uniform float uDark;
 
         vec3 metallicGold(float m, float sweep) {
-          /* 淡淡的香槟金:整体饱和度和明度都调低,不再是浓郁的金属色 */
           vec3 deep = vec3(0.66, 0.60, 0.46);
           vec3 mid = vec3(0.84, 0.79, 0.66);
           vec3 hi = vec3(0.95, 0.92, 0.84);
@@ -634,15 +596,11 @@
           p.x += warp;
           p.y += sin(p.x*0.8 + t*0.15)*0.25;
 
-          /* 偏暖深灰,不用中性灰也不用纯黑 */
           vec3 coolWhite = vec3(0.935, 0.945, 0.955);
           vec3 warmGray = vec3(0.185, 0.175, 0.16);
           vec3 base = mix(coolWhite, warmGray, uDark);
           vec3 col = base;
 
-          /* 丝带数量从 4 层减少到 2 层,画面更疏朗;
-             混合强度也调低(0.92 → 0.55),让淡金色半透叠加在底色上,
-             而不是完全覆盖 */
           for (int i = 0; i < 2; i++) {
             float fi = float(i);
             float freq = 1.6 + fi*0.9;
@@ -703,7 +661,97 @@
       frame();
     })();
 
-    /* ================= 交互逻辑 ================= */
+    (function() {
+      const demoManifest = {
+        surge: { name: 'surge', type: 'folder', children: [
+          { name: 'ads.list', type: 'file', path: 'surge/ads.list' },
+          { name: 'custom', type: 'folder', children: [
+            { name: 'example.conf', type: 'file', path: 'surge/custom/example.conf' },
+            { name: 'direct.list', type: 'file', path: 'surge/custom/direct.list' }
+          ]}
+        ]},
+        singbox: { name: 'singbox', type: 'folder', children: [
+          { name: 'geosite-cn.srs', type: 'file', path: 'singbox/geosite-cn.srs' },
+          { name: 'rules', type: 'folder', children: [
+            { name: 'ads.json', type: 'file', path: 'singbox/rules/ads.json' }
+          ]}
+        ]},
+        mihomo: { name: 'mihomo', type: 'folder', children: [
+          { name: 'ads.list', type: 'file', path: 'mihomo/ads.list' },
+          { name: 'providers', type: 'folder', children: [
+            { name: 'direct.yaml', type: 'file', path: 'mihomo/providers/direct.yaml' }
+          ]}
+        ]}
+      };
+
+      function fileIcon(name) {
+        return '<span class="tree-icon">📄</span>';
+      }
+
+      function buildNode(node, depth) {
+        const wrap = document.createElement('div');
+        wrap.className = 'tree-node ' + (node.type === 'folder' ? 'tree-folder' : 'tree-file');
+
+        if (node.type === 'folder') {
+          const row = document.createElement('div');
+          row.className = 'tree-row';
+          row.innerHTML = `
+            <span class="tree-chevron">
+              <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg>
+            </span>
+            <span class="tree-icon">📁</span>
+            <span class="tree-name">${node.name}</span>
+          `;
+          const childrenWrap = document.createElement('div');
+          childrenWrap.className = 'tree-children';
+          (node.children || []).forEach(child => childrenWrap.appendChild(buildNode(child, depth + 1)));
+
+          row.addEventListener('click', () => {
+            wrap.classList.toggle('open');
+          });
+
+          wrap.appendChild(row);
+          wrap.appendChild(childrenWrap);
+        } else {
+          const link = document.createElement('a');
+          link.className = 'tree-row';
+          link.href = '/' + node.path;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.innerHTML = `
+            <span class="tree-chevron"></span>
+            ${fileIcon(node.name)}
+            <span class="tree-name">${node.name}</span>
+          `;
+          wrap.appendChild(link);
+        }
+        return wrap;
+      }
+
+      function renderTree(containerId, rootNode) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        if (!rootNode || !rootNode.children || rootNode.children.length === 0) {
+          container.innerHTML = '<div class="tree-loading">暂无文件</div>';
+          return;
+        }
+        rootNode.children.forEach(child => container.appendChild(buildNode(child, 0)));
+      }
+
+      fetch('./manifest.json')
+        .then(res => { if (!res.ok) throw new Error('no manifest'); return res.json(); })
+        .then(data => {
+          renderTree('tree-surge', data.surge);
+          renderTree('tree-singbox', data.singbox);
+          renderTree('tree-mihomo', data.mihomo);
+        })
+        .catch(() => {
+          renderTree('tree-surge', demoManifest.surge);
+          renderTree('tree-singbox', demoManifest.singbox);
+          renderTree('tree-mihomo', demoManifest.mihomo);
+        });
+    })();
 
     const body = document.body;
     const toggle = document.getElementById('themeToggle');
@@ -786,11 +834,27 @@
       }
     });
 
+    const sideSub = document.getElementById('sideSub');
+    const sideChevron = document.querySelector('.side-chevron');
+    function getConfigSubCookie() {
+      const m = document.cookie.match(/(?:^|;\s*)cfgsub=([^;]*)/);
+      return m ? m[1] : null;
+    }
+    function setConfigSubCookie(v) {
+      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=31536000; SameSite=Lax';
+    }
+    const savedCfg = getConfigSubCookie();
+    if (savedCfg === 'open' || (!savedCfg && /singbox|surge/.test(location.pathname))) {
+      sideSub.classList.add('open');
+      if (sideChevron) sideChevron.classList.add('open');
+    }
+
     function toggleConfigSub(event) {
       event.preventDefault();
       event.stopPropagation();
-      document.getElementById('sideSub').classList.toggle('open');
+      sideSub.classList.toggle('open');
       event.currentTarget.classList.toggle('open');
+      setConfigSubCookie(sideSub.classList.contains('open') ? 'open' : 'closed');
     }
 
     document.querySelectorAll('.liquid-glass').forEach(el => {
