@@ -64,4 +64,4 @@ jobs:
           else
             git commit -m "chore: stamp build time into singbox.html & update manifest.json [skip ci]"
             git push
-            fi
+          fi
