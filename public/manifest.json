@@ -103,17 +103,6 @@
         "type": "folder",
         "children": [
           {
-            "name": "brew_cli",
-            "type": "folder",
-            "children": [
-              {
-                "name": "config.json",
-                "type": "file",
-                "path": "singbox/others/brew_cli/config.json"
-              }
-            ]
-          },
-          {
             "name": "cli",
             "type": "folder",
             "children": [
