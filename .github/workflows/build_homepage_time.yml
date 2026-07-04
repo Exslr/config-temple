@@ -24,7 +24,6 @@ on:
     paths:
       - 'public/singbox.html'
       - 'public/surge.html'
-      - 'public/manifest.json'
       
   workflow_dispatch:
 
