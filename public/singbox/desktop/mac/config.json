@@ -183,10 +183,10 @@
       "tag": "Proxy",
       "interrupt_exist_connections": true,
       "outbounds": [
-        "a新加坡节点",
-        "a美国节点",
-        "a香港节点",
-        "a欧洲节点"
+        "新加坡节点",
+        "美国节点",
+        "香港节点",
+        "欧洲节点"
       ],
       "default": "新加坡节点"
     },
