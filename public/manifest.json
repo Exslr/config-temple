@@ -110,6 +110,11 @@
                 "name": "config.json",
                 "type": "file",
                 "path": "singbox/others/cli/config.json"
+              },
+              {
+                "name": "config_rule.json",
+                "type": "file",
+                "path": "singbox/others/cli/config_rule.json"
               }
             ]
           },
