@@ -61,7 +61,6 @@ jobs:
           git add public/surge.html public/manifest.json
           if git diff --cached --quiet; then
             echo "public/surge.html 内容无变化,跳过提交"
-          else
-            git commit -m "chore: stamp build time into surge.html & update manifest.json [skip ci]"
-            git push
+          git commit -m "chore: stamp build time into surge.html & update manifest.json [skip ci]"
+          git push
           fi
