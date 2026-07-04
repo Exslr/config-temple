@@ -223,10 +223,12 @@
   }
   .side-sub.open { max-height: 120px; }
   .side-sub-item {
-    display: block; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 12px;
     color: var(--ink-faint); text-decoration: none; padding: 6px 8px; border-radius: 8px;
     white-space: nowrap; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
   }
+  .side-sub-item img { width: 12px; height: 12px; flex-shrink: 0; object-fit: contain; }
   .sidebar.expanded .side-sub-item { opacity: 1; }
   .side-sub-item:hover { background: rgba(201,162,75,0.12); color: var(--ink); }
   .side-sub-item.active { color: var(--gold); }
@@ -357,7 +359,7 @@
     font-family: 'Courier New', monospace; font-weight: 700; font-size: 16px; color: var(--ink);
     overflow: hidden;
   }
-  .ruleset-logo img { width: 26px; height: 26px; object-fit: contain; }
+  .ruleset-logo img { width: 20px; height: 20px; object-fit: contain; }
   .ruleset-title { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; margin-bottom: 0.35rem; }
   .ruleset-desc { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-dim); line-height: 1.7; }
   .ruleset-desc code {
@@ -370,7 +372,7 @@
 
   .tree-node { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; }
   .tree-row {
-    display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 8px;
+    display: flex; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 8px;
     cursor: pointer; color: var(--ink-dim); transition: background 0.25s ease, color 0.25s ease;
     text-decoration: none;
   }
@@ -481,8 +483,8 @@
       </span>
     </a>
     <div class="side-sub" id="sideSub">
-      <a class="side-sub-item" id="subSingbox" href="https://config-t.exslr.io/singbox.html">sing-box</a>
-      <a class="side-sub-item" id="subSurge" href="https://config-t.exslr.io/surge.html">surge</a>
+      <a class="side-sub-item" id="subSingbox" href="https://config-t.exslr.io/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
+      <a class="side-sub-item" id="subSurge" href="https://config-t.exslr.io/surge.html"><img src="pic/surge.webp" alt="">surge</a>
     </div>
     <a class="side-item" href="http://sing-box-dashboard.sagernet.org" target="_blank">
       <span class="side-icon">📊</span><span class="side-text">dashboard</span>
@@ -529,7 +531,7 @@
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
-                <img src="/assets/logos/singbox.png" alt="sing-box" onerror="this.parentElement.textContent='B'">
+                <img src="pic/singbox.webp" alt="sing-box" onerror="this.parentElement.textContent='B'">
               </div>
               <div>
                 <div class="ruleset-title">Sing-box</div>
@@ -545,7 +547,7 @@
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
-                <img src="/assets/logos/surge.png" alt="Surge" onerror="this.parentElement.textContent='S'">
+                <img src="pic/surge.webp" alt="Surge" onerror="this.parentElement.textContent='S'">
               </div>
               <div>
                 <div class="ruleset-title">Surge</div>
@@ -561,7 +563,7 @@
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
-                <img src="/assets/logos/mihomo.png" alt="Clash Mihomo" onerror="this.parentElement.textContent='M'">
+                <img src="pic/mihomo.webp" alt="Clash Mihomo" onerror="this.parentElement.textContent='M'">
               </div>
               <div>
                 <div class="ruleset-title">Clash Mihomo</div>
@@ -575,7 +577,7 @@
 
         </div>
 
-        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-04 17:40 AWST</span></div>
+        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-04 16:47 AWST</span></div>
         
         <div class="site-disclaimer">
           <strong>免责声明(Disclaimer)</strong><br>
