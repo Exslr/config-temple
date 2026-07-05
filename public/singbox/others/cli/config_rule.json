@@ -158,7 +158,7 @@
         "211.99.96.0/19",
         "224.0.0.0/4"
       ],
-      "stack": "system",
+      "stack": "gvisor",
       "auto_route": true,
       "strict_route": true
     },
