@@ -24,6 +24,7 @@ on:
     paths:
       - 'public/singbox.html'
       - 'public/surge.html' 
+      - 'public/mihomo/**' 
       
   workflow_run: 
     branches:
