@@ -25,6 +25,14 @@ on:
       - 'public/singbox.html'
       - 'public/surge.html' 
       
+  workflow_run: 
+    branches:
+      - main
+    workflows:
+      - 'Stamp build time into singbox.html'
+      - 'Stamp build time into surge.html'
+    types: completed
+    
   workflow_dispatch:
 
 permissions:
@@ -33,6 +41,9 @@ permissions:
 jobs:
   stamp-build-time:
     runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
