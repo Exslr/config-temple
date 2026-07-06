@@ -329,7 +329,8 @@
     transform: translateY(-4px);
     box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.7), inset 0 -6px 14px rgba(201,162,75,0.08), 0 22px 44px -16px var(--glass-shadow);
   }
-  .config-card-foot {
+  /* 卡片按钮上方的灰色分隔条:三个站点(config/rule/index)统一复用此类 */
+  .card-foot {
     margin-top: 1rem; padding-top: 0.9rem;
     border-top: 1px solid var(--glass-edge-bottom);
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px;
@@ -346,7 +347,7 @@
   .config-card:hover .config-card-foot-text .arrow { transform: translateX(5px); }
 
   /* 暂无配置的卡片:整卡不可点击,底部提示用低调的静态文字 */
-  .config-card-foot.disabled { color: var(--ink-faint); }
+  .card-foot.disabled { color: var(--ink-faint); }
   .config-card-disabled { cursor: default; }
   .config-card-disabled:hover { transform: none; box-shadow: none; }
 
@@ -538,7 +539,7 @@
                 <p class="ruleset-desc">跨平台的通用代理内核,支持电脑端(macOS/Windows)、手机端(iOS/Android)及 tvOS 版本。 配置涵盖 DNS、Inbounds、Outbounds、Route(Rule / Rule-set)以及其他杂项。</p>
               </div>
             </div>
-            <div class="config-card-foot">
+            <div class="card-foot">
               <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
             </div>
           </a>
@@ -554,7 +555,7 @@
                 <p class="ruleset-desc">运行于 iOS、macOS、tvOS 的网络调试与代理工具。配置涵盖 General、Proxy / Proxy Group、Rule 等模块。</p>
               </div>
             </div>
-            <div class="config-card-foot">
+            <div class="card-foot">
               <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
             </div>
           </a>
@@ -567,17 +568,17 @@
               </div>
               <div>
                 <div class="ruleset-title">Clash Mihomo</div>
-                <p class="ruleset-desc">兼容 Clash 规则格式的跨平台代理内核(Clash Meta 分支)。❕该配置文件有些bug，仅作示例，使用时请参考一些成熟的配置文件。</p>
+                <p class="ruleset-desc">兼容 Clash 规则格式的跨平台代理内核(Clash Meta 分支)。⚠️ 该配置存在bug，仅作示例，使用时请参考一些成熟的配置文件。</p>
               </div>
             </div>
-            <div class="config-card-foot">
+            <div class="card-foot">
                 <a class="card-btn grad-text" href="https://config.exslr.io/mihomo/config.yaml">查看配置 <span class="arrow">→</span></a>
             </div>
           </div>
 
         </div>
 
-        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-06 17:55 AWST</span></div>
+        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-06 14:00 AWST</span></div>
         
         <div class="site-disclaimer">
           <strong>免责声明(Disclaimer)</strong><br>
