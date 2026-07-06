@@ -1,0 +1,483 @@
+# ---------- 基础 ----------
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: false
+tcp-concurrent: true
+find-process-mode: strict
+geox-url:
+  geoip: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  mmdb: "https://geodata.kelee.one/Country-Masaiki.mmdb"
+  
+external-controller: 127.0.0.1:9090
+external-ui: ui
+external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist-no-fonts.zip"
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+# ---------- 嗅探（route 里的 sniff / hijack-dns） ----------
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443]
+  skip-domain:
+    - Mijia Cloud
+    - dlg.io.mi.com
+  override-destination: true
+
+# ---------- TUN（inbound tun-in） ----------
+tun:
+  enable: true
+  stack: system                       # stack = system
+  auto-route: true                    # auto_route
+  strict-route: true                  # strict_route
+  auto-detect-interface: true         # route.auto_detect_interface
+  dns-hijack:
+    - any:53                          # route 里 port 53 / protocol dns → hijack-dns
+  route-exclude-address:
+    - 10.0.0.0/8
+    - 14.17.0.0/16
+    - 17.0.0.0/8
+    - 100.64.0.0/10
+    - 101.224.0.0/12
+    - 127.0.0.0/8
+    - 140.206.0.0/15
+    - 162.14.0.0/16
+    - 162.159.192.0/24
+    - 162.159.193.0/24
+    - 162.159.195.0/24
+    - 169.254.0.0/16
+    - 172.16.0.0/12
+    - 182.254.0.0/16
+    - 183.60.0.0/15
+    - 192.0.0.0/24
+    - 192.0.2.0/24
+    - 192.51.100.0/24
+    - 192.88.99.0/24
+    - 192.168.0.0/16
+    - 203.0.113.0/24
+    - 203.205.128.0/17
+    - 211.99.96.0/19
+    - 224.0.0.0/4
+
+# =========================
+# DNS
+# =========================
+dns:
+  enable: true
+  listen: 0.0.0.0:53
+  ipv6: false
+  respect-rules: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.localhost"
+    - "*.local"
+    - rule-set:fake_ip_filter
+    - rule-set:always_realip
+    - rule-set:hotspot_captive_portal
+    - rule-set:lan_without_real_ip
+    - rule-set:lan_with_realip
+
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  
+  nameserver:
+    - https://dns.google/dns-query
+    - https://dns.cloudflare.com/dns-query
+
+  nameserver-policy:
+    "rule-set:always_realip":
+      - system
+    "rule-set:alibaba_dns":
+      - https://dns.alidns.com/dns-query
+    "rule-set:tencent_dns":
+      - https://doh.pub/dns-query
+    "rule-set:bilibili_dns":
+      - https://doh.pub/dns-query
+    "rule-set:xiaomi_dns":
+      - https://doh.pub/dns-query
+    "rule-set:bytedance":
+      - 180.184.2.2
+    "rule-set:hotspot_captive_portal":
+      - system
+    "rule-set:lan_without_real_ip":
+      - system
+    "rule-set:lan_with_realip":
+      - system
+    "rule-set:direct_process":
+      - https://dns.alidns.com/dns-query
+    "rule-set:always_direct":
+      - https://dns.alidns.com/dns-query
+    "rule-set:game_download":
+      - https://dns.alidns.com/dns-query
+    "rule-set:domestic_ip":
+      - https://dns.alidns.com/dns-query
+    "rule-set:china_ip":
+      - https://dns.alidns.com/dns-query
+    "geosite:cn,steam@cn,category-games@cn,private":
+      - https://dns.alidns.com/dns-query 
+
+# 现在有些需要设置host才能访问节点，加在这里就可以
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - example/dns-query/password
+
+  proxy-server-nameserver-policy:
+    '*.example.com': example/dns-query/password
+
+
+proxy-providers:
+  nexitally:
+    type: http
+    url: "链接"        # <<< 填这里
+    interval: 3600
+    health-check:
+      enable: true
+      url: "http://latency-test.skk.moe/endpoint"
+      interval: 600
+
+# proxies 由 provider 提供，这里不写死
+proxies:
+
+# =============================================================
+# proxy-groups（outbounds 逐个映射；地区分组用 use + filter 从 provider 筛选）
+# =============================================================
+proxy-groups:
+  # --- selector: Proxy ---
+  - name: "Proxy"
+    type: fallback
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🇺🇸 美国节点"
+      - "🇭🇰 香港节点"
+      - "🇪🇺 欧洲节点"
+
+  # --- selector: Streaming ---
+  - name: "Streaming"
+    type: select
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🇸🇬 新加坡节点"
+      - "🇺🇸 美国节点"
+      - "🇪🇺 欧洲节点"
+
+  # --- selector: AI ---
+  - name: "AI"
+    type: select
+    proxies:
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇪🇺 欧洲节点"
+
+  # --- urltest: 🇭🇰 香港节点 ---
+  - name: "🇭🇰 香港节点"
+    type: url-test
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    tolerance: 44
+    use:
+      - nexitally
+    filter: "(?i)Hong ?Kong|香港|🇭🇰"
+
+  # --- urltest: 🇺🇸 美国节点 ---
+  - name: "🇺🇸 美国节点"
+    type: fallback
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    use:
+      - nexitally
+    filter: "(?i)USA|United ?States|美国|🇺🇸"
+
+  # --- urltest: 🇸🇬 新加坡节点 ---
+  - name: "🇸🇬 新加坡节点"
+    type: url-test
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    tolerance: 44
+    use:
+      - nexitally
+    filter: "(?i)Singapore|新加坡|🇸🇬"
+
+  # --- selector: 🇪🇺 欧洲节点 ---
+  #   原为 selector（非 urltest），故这里 type: select
+  - name: "🇪🇺 欧洲节点"
+    type: url-test
+    url: "http://latency-test.skk.moe/endpoint"
+    interval: 600
+    tolerance: 44
+    use:
+      - nexitally
+    filter: "(?i)United ?Kingdom|Germany|英国|德国|欧洲|🇬🇧|🇩🇪|🇪🇺"
+
+rules:
+  - DOMAIN-SUFFIX,p2p.qq.com,REJECT
+  - DOMAIN,p.tencentmusic.com,REJECT
+  - RULE-SET,bytedance,DIRECT,no-resolve
+  # > 流媒体
+  - RULE-SET,tiktok,Proxy
+  - RULE-SET,stream_us,🇺🇸 美国节点
+  - RULE-SET,stream_hk,🇭🇰 香港节点
+  - RULE-SET,stream_eu,🇪🇺 欧洲节点
+  - RULE-SET,stream,Streaming
+  # > GitHub
+  - RULE-SET,my_git,Proxy,no-resolve
+  # > AI
+  - RULE-SET,ai,AI
+  - RULE-SET,apple_intelligence,AI
+  # > Telegram
+  - RULE-SET,telegram_nonip,Proxy,no-resolve
+  # > 苹果
+  - RULE-SET,apple_cdn,DIRECT
+  - RULE-SET,apple_cn,DIRECT
+  - RULE-SET,apple_services,DIRECT
+  # > 游戏
+  - RULE-SET,steam@cn,DIRECT
+  - RULE-SET,game_download,DIRECT
+  - RULE-SET,category_games_cn,DIRECT
+  - RULE-SET,category_games,Proxy
+  # > 平台
+  - RULE-SET,download_domain,DIRECT
+  # > 微软
+  - RULE-SET,microsoft_cdn,DIRECT
+  - RULE-SET,microsoft,Proxy
+  # > 静态CDN域名
+  - RULE-SET,cdn_domain,Proxy
+  - RULE-SET,cdn,Proxy
+  # > 内网域名
+  - RULE-SET,lan_nonip,DIRECT
+  # > 常见国内域名
+  - RULE-SET,domestic_nonip,DIRECT
+  # > 常见国外域名
+  - RULE-SET,global_nonip,Proxy
+  # > 国内IP
+  - RULE-SET,direct_nonip,DIRECT
+  # > IP类
+  - RULE-SET,stream_us_ip,🇺🇸 美国节点
+  - RULE-SET,stream_hk_ip,🇭🇰 香港节点
+  - RULE-SET,stream_eu_ip,🇪🇺 欧洲节点
+  - RULE-SET,stream_ip,Streaming
+  - RULE-SET,wechat_ip,DIRECT
+  - RULE-SET,telegram_ip,Proxy
+  - RULE-SET,lan_ip,DIRECT
+  - RULE-SET,domestic_ip,DIRECT
+  - RULE-SET,china_ip,DIRECT
+  # > GEO库
+  - GEOIP,CN,DIRECT
+  - RULE-SET,geolocation_cn,DIRECT
+  # > 兜底
+  - MATCH,Proxy
+
+rule-providers:
+  # 通用配置锚点，减少重复
+  common: &common
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+
+  bytedance:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/bytedance.list"
+  tiktok:
+    <<: *common
+    path: ./ruleset/non_ip/tiktok.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/tiktok.list"
+  stream_us:
+    <<: *common
+    path: ./ruleset/non_ip/stream_us.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_us.list
+  stream_hk:
+    <<: *common
+    path: ./ruleset/non_ip/stream_hk.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_hk.list"
+  stream_eu:
+    <<: *common
+    path: ./ruleset/non_ip/stream_eu.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_eu.list"
+  stream_tw:
+    <<: *common
+    path: ./ruleset/non_ip/stream_tw.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_tw.list"
+  stream:
+    <<: *common
+    path: ./ruleset/non_ip/stream.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/stream.list"
+  my_git:
+    <<: *common
+    path: ./ruleset/non_ip/my_git.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/my_git.list"
+  ai:
+    <<: *common
+    path: ./ruleset/non_ip/ai.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/ai.list"
+  apple_intelligence:
+    <<: *common
+    path: ./ruleset/non_ip/apple_intelligence.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_intelligence.list"
+  telegram_nonip:
+    <<: *common
+    path: ./ruleset/non_ip/telegram.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/telegram.list"
+  apple_cdn:
+    <<: *common
+    path: ./ruleset/domainset/apple_cdn.list
+    url: "https://ruleset.exslr.io/mihomo/domainset/apple_cdn.list"
+  apple_cn:
+    <<: *common
+    path: ./ruleset/non_ip/apple_cn.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_cn.list"
+  apple_services:
+    <<: *common
+    path: ./ruleset/non_ip/apple_services.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_services.list"
+  steam@cn:
+    <<: *common
+    path: ./ruleset/geosite/steam@cn.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/steam@cn.list"
+  game_download:
+    <<: *common
+    path: ./ruleset/geosite/game_download.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/game_download.list"
+  category_games_cn:
+    <<: *common
+    path: ./ruleset/geosite/category_games_cn.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/category-games@cn.list"
+  category_games:
+    <<: *common
+    path: ./ruleset/geosite/category_games.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/category-games.list"
+  download_domain:
+    <<: *common
+    path: ./ruleset/domainset/download.list
+    url: "https://ruleset.exslr.io/mihomo/domainset/download.list"
+  microsoft_cdn:
+    <<: *common
+    path: ./ruleset/non_ip/microsoft_cdn.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/microsoft_cdn.list"
+  microsoft:
+    <<: *common
+    path: ./ruleset/non_ip/microsoft.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/microsoft.list"
+  cdn_domain:
+    <<: *common
+    path: ./ruleset/domainset/cdn.list
+    url: "https://ruleset.exslr.io/mihomo/domainset/cdn.list"
+  cdn:
+    <<: *common
+    path: ./ruleset/non_ip/cdn.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/cdn.list"
+  lan_nonip:
+    <<: *common
+    path: ./ruleset/non_ip/lan.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/lan.list"
+  domestic_nonip:
+    <<: *common
+    path: ./ruleset/non_ip/domestic.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/domestic.list"
+  global_nonip:
+    <<: *common
+    path: ./ruleset/non_ip/global.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/global.list"
+  direct_nonip:
+    <<: *common
+    path: ./ruleset/non_ip/direct.list
+    url: "https://ruleset.exslr.io/mihomo/non_ip/direct.list"
+  stream_us_ip:
+    <<: *common
+    path: ./ruleset/ip/stream_us.list
+    url: "https://ruleset.exslr.io/mihomo/ip/stream_us.list"
+  stream_hk_ip:
+    <<: *common
+    path: ./ruleset/ip/stream_hk.list
+    url: "https://ruleset.exslr.io/mihomo/ip/stream_hk.list"
+  stream_eu_ip:
+    <<: *common
+    path: ./ruleset/ip/stream_eu.list
+    url: "https://ruleset.exslr.io/mihomo/ip/stream_eu.list"
+  stream_tw_ip:
+    <<: *common
+    path: ./ruleset/ip/stream_tw.list
+    url: "https://ruleset.exslr.io/mihomo/ip/stream_tw.list"
+  stream_ip:
+    <<: *common
+    path: ./ruleset/ip/stream.list
+    url: "https://ruleset.exslr.io/mihomo/ip/stream.list"
+  wechat_ip:
+    <<: *common
+    path: ./ruleset/ip/wechat.list
+    url: "https://ruleset.exslr.io/mihomo/ip/wechat.list"
+  telegram_ip:
+    <<: *common
+    path: ./ruleset/ip/telegram.list
+    url: "https://ruleset.exslr.io/mihomo/ip/telegram.list"
+  lan_ip:
+    <<: *common
+    path: ./ruleset/ip/lan.list
+    url: "https://ruleset.exslr.io/mihomo/ip/lan.list"
+  domestic_ip:
+    <<: *common
+    path: ./ruleset/ip/domestic.list
+    url: "https://ruleset.exslr.io/mihomo/ip/domestic.list"
+  china_ip:
+    <<: *common
+    path: ./ruleset/ip/china_ip.list
+    url: "https://ruleset.exslr.io/mihomo/ip/china_ip.list"
+  geolocation_cn:
+    <<: *common
+    path: ./ruleset/geosite/geolocation_cn.list
+    url: "https://ruleset.exslr.io/mihomo/geosite/geolocation-cn.list"
+  always_realip:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/always_realip.list"
+  alibaba_dns:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/alibaba.list"
+  bilibili_dns:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/bilibili.list"
+  fake_ip_filter:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/fake_ip_filter.list"
+  hotspot_captive_portal:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/hotspot_captive_portal.list"
+  lan_with_realip:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/lan_with_realip.list"
+  lan_without_real_ip:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/lan_without_real_ip.list"
+  tencent_dns:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/tencent.list"
+  xiaomi_dns:
+    <<: *common
+    path: ./ruleset/dns/bytedance.list
+    url: "https://ruleset.exslr.io/mihomo/dns/xiaomi.list"
