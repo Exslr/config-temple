@@ -141,7 +141,7 @@ dns:
 
 
 proxy-providers:
-  nexitally:
+  proxy_provider1:
     type: http
     url: "链接"        # <<< 填这里
     interval: 3600
@@ -194,7 +194,7 @@ proxy-groups:
     interval: 600
     tolerance: 44
     use:
-      - nexitally
+      - proxy_provider1
     filter: "(?i)Hong ?Kong|香港|🇭🇰"
 
   # --- urltest: 🇺🇸 美国节点 ---
@@ -203,7 +203,7 @@ proxy-groups:
     url: "http://latency-test.skk.moe/endpoint"
     interval: 600
     use:
-      - nexitally
+      - proxy_provider1
     filter: "(?i)USA|United ?States|美国|🇺🇸"
 
   # --- urltest: 🇸🇬 新加坡节点 ---
@@ -213,7 +213,7 @@ proxy-groups:
     interval: 600
     tolerance: 44
     use:
-      - nexitally
+      - proxy_provider1
     filter: "(?i)Singapore|新加坡|🇸🇬"
 
   # --- selector: 🇪🇺 欧洲节点 ---
@@ -224,14 +224,14 @@ proxy-groups:
     interval: 600
     tolerance: 44
     use:
-      - nexitally
+      - proxy_provider1
     filter: "(?i)United ?Kingdom|Germany|英国|德国|欧洲|🇬🇧|🇩🇪|🇪🇺"
 
 rules:
   - DOMAIN-SUFFIX,p2p.qq.com,REJECT
   - DOMAIN,p.tencentmusic.com,REJECT
-  - RULE-SET,bytedance,DIRECT,no-resolve
   # > 流媒体
+  - RULE-SET,bytedance,DIRECT,no-resolve
   - RULE-SET,tiktok,Proxy
   - RULE-SET,stream_us,🇺🇸 美国节点
   - RULE-SET,stream_hk,🇭🇰 香港节点
