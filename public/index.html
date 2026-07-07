@@ -335,7 +335,7 @@
     border-top: 1px solid var(--glass-edge-bottom);
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; font-size: 12.5px;
   }
-  .config-card-foot-text { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+  .config-card-foot-text { position: relative; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
   .config-card-foot-text::after {
     content: ""; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1.5px;
     background: linear-gradient(90deg, var(--gold), var(--gold-bright));
@@ -348,7 +348,6 @@
 
   /* 暂无配置的卡片:整卡不可点击,底部提示用低调的静态文字 */
   .card-foot.disabled { color: var(--ink-faint); }
-  .config-card-disabled { cursor: default; }
   .config-card-disabled:hover { transform: none; box-shadow: none; }
 
   .ruleset-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.1rem; }
@@ -528,7 +527,7 @@
 
         <div class="ruleset-list">
 
-          <a class="ruleset-card liquid-glass config-card" href="singbox.html">
+          <div class="ruleset-card liquid-glass config-card">
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
@@ -540,11 +539,11 @@
               </div>
             </div>
             <div class="card-foot">
-              <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
+              <a class="config-card-foot-text grad-text" href="singbox.html">查看完整教程 <span class="arrow">→</span></a>
             </div>
-          </a>
+          </div>
 
-          <a class="ruleset-card liquid-glass config-card" href="surge.html">
+          <div class="ruleset-card liquid-glass config-card">
             <div class="spec-highlight"></div>
             <div class="ruleset-head">
               <div class="ruleset-logo">
@@ -556,9 +555,9 @@
               </div>
             </div>
             <div class="card-foot">
-              <span class="config-card-foot-text grad-text">查看完整教程 <span class="arrow">→</span></span>
+              <a class="config-card-foot-text grad-text" href="surge.html">查看完整教程 <span class="arrow">→</span></a>
             </div>
-          </a>
+          </div>
 
           <div class="ruleset-card liquid-glass config-card-disabled">
             <div class="spec-highlight"></div>
@@ -568,7 +567,7 @@
               </div>
               <div>
                 <div class="ruleset-title">Clash Mihomo</div>
-                <p class="ruleset-desc">兼容 Clash 规则格式的跨平台代理内核(Clash Meta 分支)。⚠️ 该配置存在bug，仅作示例，使用时请参考一些成熟的配置文件。</p>
+                <p class="ruleset-desc">兼容 Clash 规则格式的跨平台代理内核(Clash Meta 分支)。❕该配置文件有些bug，仅作示例，使用时请参考一些成熟的配置文件。</p>
               </div>
             </div>
             <div class="card-foot">
@@ -578,7 +577,7 @@
 
         </div>
 
-        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-07 09:01 AWST</span></div>
+        <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-06 14:00 AWST</span></div>
         
         <div class="site-disclaimer">
           <strong>免责声明(Disclaimer)</strong><br>
