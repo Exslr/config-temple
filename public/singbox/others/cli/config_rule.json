@@ -357,6 +357,7 @@
         "outbound": "direct"
       },
       {
+        "action": "bypass",
         "rule_set": [
           "game_download",
           "steam@cn",
@@ -372,6 +373,7 @@
         "outbound": "Proxy"        
       },      
       {
+        "action": "bypass",
         "rule_set": [
           "microsoft_cdn"
         ],
@@ -385,6 +387,7 @@
         "outbound": "Proxy"
       },
       {
+        "action": "bypass",
         "rule_set": [
           "domainset_download"
         ],
@@ -407,6 +410,7 @@
       },    
       { "action": "bypass", "rule_set": "lan", "outbound": "direct"},
       {
+        "action": "bypass",
         "rule_set": [
           "domestic",
           "non_ip_direct",
@@ -422,6 +426,7 @@
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
       { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
       {
+        "action": "bypass",
         "rule_set": [
           "geoip-cn",
           "ip_domestic",
