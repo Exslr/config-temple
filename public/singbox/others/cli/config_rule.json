@@ -15,14 +15,14 @@
         "type": "hosts",
         "predefined": {
           "dns.alidns.com": ["223.5.5.5", "223.6.6.6"],
-          "dns.cloudflare.com": ["1.1.1.1", "1.0.0.1"],
+          "dns.google": ["8.8.8.8", "8.8.4.4"],
           "doh.pub": ["119.29.29.29", "1.12.12.12"]
         }
       },
       {
         "tag": "dns_proxy",
         "type": "https",
-        "server": "dns.cloudflare.com",
+        "server": "dns.google",
         "path": "/dns-query",
         "domain_resolver": "dns_hosts",
         "detour": "Proxy"
