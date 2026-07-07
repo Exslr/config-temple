@@ -276,6 +276,7 @@
         "action": "sniff"
       },
       {
+        "action": "bypass",
         "domain_suffix": [
           ".local", 
           "localhost"
@@ -305,16 +306,18 @@
         "no_drop": true
       },
       { 
+        "action": "bypass",
         "ip_is_private": true, 
         "outbound": "direct" 
       },
 
-      { "rule_set": "stream_us", "outbound": "香港节点" },
-      { "rule_set": "stream_hk", "outbound": "香港节点" },
-      { "rule_set": "stream_eu", "outbound": "欧洲节点" },
-      { "rule_set": "stream", "outbound": "Streaming" },      
-      { "rule_set": "telegram", "outbound": "Proxy" },
+      { "action": "route", "rule_set": "stream_us", "outbound": "香港节点" },
+      { "action": "route", "rule_set": "stream_hk", "outbound": "香港节点" },
+      { "action": "route", "rule_set": "stream_eu", "outbound": "欧洲节点" },
+      { "action": "route", "rule_set": "stream", "outbound": "Streaming" },      
+      { "action": "route", "rule_set": "telegram", "outbound": "Proxy" },
       {
+        "action": "route",
         "rule_set": [
           "tiktok",
           "apple_intelligence"
@@ -343,18 +346,21 @@
         "outbound": "direct"
       },
       {
+        "action": "route",
         "rule_set": [
           "microsoft"
         ],
         "outbound": "Proxy"
       },
       {
+        "action": "bypass",
         "rule_set": [
           "domainset_download"
         ],
         "outbound": "direct"
       }, 
       {
+        "action": "route",
         "rule_set": [
           "domainset_cdn",
           "non_ip_cdn"
@@ -362,12 +368,13 @@
         "outbound": "Proxy"
       },
       {
+        "action": "route",
         "rule_set": [
           "non_ip_global"
         ],
         "outbound": "Proxy"
       },    
-      { "rule_set": "lan", "outbound": "direct"},
+      { "action": "bypass", "rule_set": "lan", "outbound": "direct"},
       {
         "rule_set": [
           "domestic",
@@ -377,12 +384,12 @@
         ],
         "outbound": "direct"
       }, 
-      { "rule_set": "ip_stream_us", "outbound": "美国节点" },
-      { "rule_set": "ip_stream_hk", "outbound": "香港节点" },
-      { "rule_set": "ip_stream_eu", "outbound": "欧洲节点" },
-      { "rule_set": "ip_stream", "outbound": "Streaming" },
-      { "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "rule_set": "ip_lan", "outbound": "direct" },
+      { "action": "route", "rule_set": "ip_stream_us", "outbound": "美国节点" },
+      { "action": "route", "rule_set": "ip_stream_hk", "outbound": "香港节点" },
+      { "action": "route", "rule_set": "ip_stream_eu", "outbound": "欧洲节点" },
+      { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
+      { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
+      { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
           "geoip-cn",
