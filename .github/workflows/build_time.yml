@@ -1,8 +1,8 @@
 name: Stamp build time and update manifest
-
 # ============================================================
 # 统一的时间戳和清单更新 workflow
-# 使用条件判断只处理被修改的页面，避免重复运行
+# 单 job + 步骤级条件:surge/singbox 哪个变了就更新哪个,
+# 同时变更则一起更新,最终只产生一个 commit,避免并发推送冲突
 # ============================================================
 on:
   push:
@@ -11,80 +11,100 @@ on:
     paths:
       - 'public/surge/**'
       - 'public/singbox/**'
-      
+
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  check-changes:
-    runs-on: ubuntu-latest
-    outputs:
-      surge: ${{ steps.changes.outputs.surge }}
-      singbox: ${{ steps.changes.outputs.singbox }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: 检测文件变更
-        id: changes
-        run: |
-          if git diff ${{ github.event.before }} ${{ github.event.after }} --name-only | grep -q 'public/surge/'; then
-            echo "surge=true" >> $GITHUB_OUTPUT
-          else
-            echo "surge=false" >> $GITHUB_OUTPUT
-          fi
-          if git diff ${{ github.event.before }} ${{ github.event.after }} --name-only | grep -q 'public/singbox/'; then
-            echo "singbox=true" >> $GITHUB_OUTPUT
-          else
-            echo "singbox=false" >> $GITHUB_OUTPUT
-          fi
-
   stamp-build-time:
-    needs: check-changes
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        page:
-          - { name: 'surge', file: 'public/surge.html' }
-          - { name: 'singbox', file: 'public/singbox.html' }
-    if: |
-      (matrix.page.name == 'surge' && needs.check-changes.outputs.surge == 'true') ||
-      (matrix.page.name == 'singbox' && needs.check-changes.outputs.singbox == 'true')
-    
+
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
+      - name: 检测文件变更
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # 手动触发视为全量刷新
+            echo "surge=true" >> $GITHUB_OUTPUT
+            echo "singbox=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.event.after }}"
+
+          # before 为全零(新分支/force push)时回退到与上一个提交对比
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            CHANGED=$(git diff HEAD^ HEAD --name-only 2>/dev/null || git show --name-only --pretty=format: HEAD)
+          else
+            CHANGED=$(git diff "$BEFORE" "$AFTER" --name-only)
+          fi
+
+          if echo "$CHANGED" | grep -q '^public/surge/'; then
+            echo "surge=true" >> $GITHUB_OUTPUT
+          else
+            echo "surge=false" >> $GITHUB_OUTPUT
+          fi
+
+          if echo "$CHANGED" | grep -q '^public/singbox/'; then
+            echo "singbox=true" >> $GITHUB_OUTPUT
+          else
+            echo "singbox=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: 设置 Python 环境
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      
-      - name: 生成当前推送时间(UTC)
+
+      - name: 生成当前推送时间(AWST)
         id: time
         run: echo "now=$(TZ='Australia/Perth' date +'%Y-%m-%d %H:%M AWST')" >> "$GITHUB_OUTPUT"
 
-      - name: 把时间写入 ${{ matrix.page.file }} 和 index.html 的占位符
+      - name: 写入时间戳到 surge.html
+        if: steps.changes.outputs.surge == 'true'
         run: |
-          sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" "${{ matrix.page.file }}"
+          sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/surge.html
+
+      - name: 写入时间戳到 singbox.html
+        if: steps.changes.outputs.singbox == 'true'
+        run: |
+          sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/singbox.html
+
+      - name: 写入时间戳到 index.html
+        if: steps.changes.outputs.surge == 'true' || steps.changes.outputs.singbox == 'true'
+        run: |
           sed -i -E "s#(<span id=\"buildTimeValue\">)[^<]*(</span>)#\1${{ steps.time.outputs.now }}\2#" public/index.html
-      
+
       - name: 运行扫描脚本,生成 public/manifest.json
+        if: steps.changes.outputs.surge == 'true' || steps.changes.outputs.singbox == 'true'
         run: python3 scripts/generate_manifest.py
-      
+
       - name: 提交并推送(仅当有变化时)
+        if: steps.changes.outputs.surge == 'true' || steps.changes.outputs.singbox == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "${{ matrix.page.file }}" public/index.html public/manifest.json
-          
+
+          # 拼接 commit message 中的变更范围
+          PARTS=""
+          [ "${{ steps.changes.outputs.surge }}" = "true" ] && PARTS="surge"
+          if [ "${{ steps.changes.outputs.singbox }}" = "true" ]; then
+            [ -n "$PARTS" ] && PARTS="$PARTS, singbox" || PARTS="singbox"
+          fi
+
+          git add public/surge.html public/singbox.html public/index.html public/manifest.json
+
           if git diff --cached --quiet; then
             echo "No changes detected, skipping commit"
           else
-            git commit -m "chore: update build time in ${{ matrix.page.name }} & manifest"
+            git commit -m "chore: update build time in $PARTS & manifest"
             git push
           fi
