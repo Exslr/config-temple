@@ -110,9 +110,7 @@
           "geosite-cn",
           "steam@cn",
           "game_download",
-          "category-games@cn",
-          "ip_domestic",
-          "china_ip"
+          "category-games@cn"
         ],
         "server": "dns_ali"
       },
@@ -158,9 +156,13 @@
         "211.99.96.0/19",
         "224.0.0.0/4"
       ],
-      "stack": "gvisor",
+      "stack": "system",
       "auto_route": true,
-      "strict_route": true
+      "strict_route": true,
+      "route_exclude_address_set": [
+        "ip_domestic",
+        "china_ip"
+      ]
     },
     {
       "type": "mixed",
