@@ -111,13 +111,6 @@
       },
       {
         "rule_set": [
-          "ip_domestic",
-          "china_ip"
-        ],
-        "server": "dns_ali"
-      },
-      {
-        "rule_set": [
           "non_ip_ai",
           "non_ip_global",
           "category-games",
@@ -163,7 +156,11 @@
       ],
       "stack": "system",
       "auto_route": true,
-      "strict_route": true
+      "strict_route": true,
+      "route_exclude_address_set": [
+        "ip_domestic",
+        "china_ip"
+      ]
     },
     {
       "type": "mixed",
