@@ -2,8 +2,7 @@ name: Stamp build time and update manifest
 
 # ============================================================
 # 统一的时间戳和清单更新 workflow
-# 使用 matrix 策略同时处理 surge.html 和 singbox.html
-# 每次更新时同时修改对应页面 + index.html + 生成 manifest.json
+# 使用条件判断只处理被修改的页面，避免重复运行
 # ============================================================
 on:
   push:
@@ -19,13 +18,40 @@ permissions:
   contents: write
 
 jobs:
+  check-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      surge: ${{ steps.changes.outputs.surge }}
+      singbox: ${{ steps.changes.outputs.singbox }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 检测文件变更
+        id: changes
+        run: |
+          if git diff ${{ github.event.before }} ${{ github.event.after }} --name-only | grep -q 'public/surge/'; then
+            echo "surge=true" >> $GITHUB_OUTPUT
+          else
+            echo "surge=false" >> $GITHUB_OUTPUT
+          fi
+          if git diff ${{ github.event.before }} ${{ github.event.after }} --name-only | grep -q 'public/singbox/'; then
+            echo "singbox=true" >> $GITHUB_OUTPUT
+          else
+            echo "singbox=false" >> $GITHUB_OUTPUT
+          fi
+
   stamp-build-time:
+    needs: check-changes
     runs-on: ubuntu-latest
     strategy:
       matrix:
         page:
           - { name: 'surge', file: 'public/surge.html' }
           - { name: 'singbox', file: 'public/singbox.html' }
+    if: |
+      (matrix.page.name == 'surge' && needs.check-changes.outputs.surge == 'true') ||
+      (matrix.page.name == 'singbox' && needs.check-changes.outputs.singbox == 'true')
     
     steps:
       - name: 拉取仓库代码
