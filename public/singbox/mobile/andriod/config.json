@@ -330,9 +330,6 @@
         ],
         "outbound": "Proxy"
       },
-      { "action": "route", "rule_set": "stream_us", "outbound": "香港节点" },
-      { "action": "route", "rule_set": "stream_hk", "outbound": "香港节点" },
-      { "action": "route", "rule_set": "stream_eu", "outbound": "欧洲节点" },
       { "action": "route", "rule_set": "stream", "outbound": "Streaming" },
       {
         "action": "route",
@@ -418,9 +415,6 @@
         ],
         "outbound": "direct"
       }, 
-      { "action": "route", "rule_set": "ip_stream_us", "outbound": "美国节点" },
-      { "action": "route", "rule_set": "ip_stream_hk", "outbound": "香港节点" },
-      { "action": "route", "rule_set": "ip_stream_eu", "outbound": "欧洲节点" },
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
       { "action": "route", "rule_set": "ip_lan", "outbound": "direct" },
