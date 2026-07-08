@@ -419,7 +419,7 @@
       { "action": "route", "rule_set": "ip_stream_eu", "outbound": "欧洲节点" },
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "action": "route", "rule_set": "ip_lan", "outbound": "direct" },
+      { "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
           "geoip-cn",
