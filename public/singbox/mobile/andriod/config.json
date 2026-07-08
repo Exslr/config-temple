@@ -321,6 +321,8 @@
         "ip_is_private": true, 
         "outbound": "direct" 
       },
+      { "rule_set": "reject_no_drop", "action": "reject", "method": "default", "no_drop": true},
+      { "rule_set": "reject_drop", "action": "reject", "method": "default", "no_drop": false},
       {
         "action": "route",
         "rule_set": [
@@ -449,53 +451,21 @@
         "update_interval": "24h"
       },
       {
-        "tag": "stream_us",
+        "tag": "reject_no_drop",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/stream_us.srs",
+        "url": "https://ruleset.exslr.io/singbox/binary/route/reject_no_drop.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
       {
-        "tag": "ip_stream_us",
+        "tag": "reject_drop",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_stream_us.srs",
+        "url": "https://ruleset.exslr.io/singbox/binary/route/reject_drop.srs",
         "download_detour": "direct",
         "update_interval": "24h"
-      },
-      {
-        "tag": "stream_hk",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/stream_hk.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "ip_stream_hk",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_stream_hk.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },  
-      {
-        "tag": "stream_eu",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/stream_eu.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "ip_stream_eu",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_stream_eu.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },  
+      },    
       {
         "tag": "stream",
         "type": "remote",
