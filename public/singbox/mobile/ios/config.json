@@ -431,7 +431,6 @@
         "outbound": "Proxy"
       }
     ],
-    ],
     "rule_set": [
       {
         "tag": "domainset_cdn",
