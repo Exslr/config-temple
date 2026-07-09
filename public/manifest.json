@@ -58,13 +58,13 @@
             ]
           },
           {
-            "name": "win",
+            "name": "sagernet",
             "type": "folder",
             "children": [
               {
                 "name": "config.json",
                 "type": "file",
-                "path": "singbox/desktop/win/config.json"
+                "path": "singbox/desktop/sagernet/config.json"
               }
             ]
           }
@@ -107,14 +107,31 @@
             "type": "folder",
             "children": [
               {
+                "name": "reF1nd",
+                "type": "folder",
+                "children": [
+                  {
+                    "name": "config_rule.json",
+                    "type": "file",
+                    "path": "singbox/others/cli/reF1nd/config_rule.json"
+                  }
+                ]
+              },
+              {
+                "name": "sagernet",
+                "type": "folder",
+                "children": [
+                  {
+                    "name": "config_rule.json",
+                    "type": "file",
+                    "path": "singbox/others/cli/sagernet/config_rule.json"
+                  }
+                ]
+              },
+              {
                 "name": "config_global.json",
                 "type": "file",
                 "path": "singbox/others/cli/config_global.json"
-              },
-              {
-                "name": "config_rule.json",
-                "type": "file",
-                "path": "singbox/others/cli/config_rule.json"
               }
             ]
           },
