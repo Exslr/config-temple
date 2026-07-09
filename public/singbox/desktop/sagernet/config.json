@@ -174,9 +174,9 @@
   ],
   "outbounds": [
     {
-        "type": "direct",
-        "tag": "direct",
-        "domain_resolver": "dns_ali"
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns_ali"
     },
     {
       "type": "selector",
@@ -344,7 +344,6 @@
       },
       { "action": "route", "rule_set": "telegram", "outbound": "Proxy" },
       {
-        "action": "bypass",
         "rule_set":[
           "apple_cn",
           "cn_apple_cdn",
@@ -413,7 +412,7 @@
       }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
+      { "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
           "geoip-cn",
