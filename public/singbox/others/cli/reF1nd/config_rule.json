@@ -181,7 +181,7 @@
     {
       "tag": "L",
       "type": "local",
-      "url": "节点json文件路径"
+      "path": "节点json文件路径"
     }
   ],
   "outbounds": [
