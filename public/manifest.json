@@ -47,13 +47,13 @@
         "type": "folder",
         "children": [
           {
-            "name": "mac",
+            "name": "reF1nd",
             "type": "folder",
             "children": [
               {
                 "name": "config.json",
                 "type": "file",
-                "path": "singbox/desktop/mac/config.json"
+                "path": "singbox/desktop/reF1nd/config.json"
               }
             ]
           },
