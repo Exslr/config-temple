@@ -172,90 +172,113 @@
       "set_system_proxy": false
     }
   ],
+  "providers": [
+    {
+      "tag": "N",
+      "type": "remote",
+      "url": "节点链接"
+    },
+    {
+      "tag": "L",
+      "type": "local",
+      "url": "节点json文件路径"
+    }
+  ],
   "outbounds": [
     {
-        "type": "direct",
-        "tag": "direct",
-        "domain_resolver": "dns_ali"
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns_ali"
     },
     {
       "type": "selector",
       "tag": "Proxy",
-      "interrupt_exist_connections": true,
       "outbounds": [
-        "新加坡节点",
-        "美国节点",
-        "香港节点",
-        "欧洲节点"
+        "🇦🇺 澳洲节点",
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇭🇰 香港节点",
+        "🇪🇺 欧洲节点"
       ],
-      "default": "新加坡节点"
+      "default": "🇦🇺 澳洲节点"
     },
     {
       "type": "selector",
       "tag": "Streaming",
-      "interrupt_exist_connections": true,
       "outbounds": [
-        "香港节点",
-        "新加坡节点",
-        "美国节点",
-        "欧洲节点"
+        "🇭🇰 香港节点",
+        "🇦🇺 澳洲节点",
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇪🇺 欧洲节点"
       ]
     },
     {
       "type": "selector",
       "tag": "AI",
-      "interrupt_exist_connections": true,
       "outbounds": [
-        "新加坡节点",
-        "美国节点",
-        "欧洲节点"    
+        "🇦🇺 澳洲节点",
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇪🇺 欧洲节点"    
       ],
-      "default": "新加坡节点"
+      "default": "🇦🇺 澳洲节点"
+    },
+    {
+      "type": "loadbalance",
+      "tag": "🇦🇺 澳洲节点",
+      "strategy": "consistent-hashing",  
+      "url": "http://latency-test.skk.moe/endpoint",
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇦🇺)|(Au)|(Australia)"
     },
     {
       "type": "urltest",
-      "tag": "香港节点",
+      "tag": "🇭🇰 香港节点",
       "url": "http://latency-test.skk.moe/endpoint",
-      "interval": "17m",
+      "interval": "10m",
       "tolerance": 44,
-      "interrupt_exist_connections": true,
-      "outbounds": [
-        "example 01",
-        "example 02"
-      ]
+      "interrupt_exist_connections": false,
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇭🇰)|(香港)|(Hong Kong)"
     },
     {
       "type": "selector",
-      "tag": "新加坡节点",
-      "interrupt_exist_connections": true,
-      "outbounds": [
-        "example 01",
-        "example 02"
-      ]
+      "tag": "🇸🇬 新加坡节点",
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇸🇬)|(新加坡)|(Singapore)"
     },
     {
       "type": "urltest",
-      "tag": "美国节点",
+      "tag": "🇺🇸 美国节点",
       "url": "http://latency-test.skk.moe/endpoint",
       "interval": "10m",
       "tolerance": 77,
-      "interrupt_exist_connections": true,
-      "outbounds": [
-        "example 01",
-        "example 02"
-      ]
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇺🇸)|(美国)|(States)|(US)|(USA)"
     },
     {
       "type": "selector",
-      "tag": "欧洲节点",
+      "tag": "🇪🇺 欧洲节点",
       "interrupt_exist_connections": true,
-      "outbounds": [
-        "example 01",
-        "example 02"
-      ]
-    },
-    {"tag": "example 01", "type": "anytls", "min_idle_session": "你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
-    { "tag": "example 02", "type":"snell", "server":"你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇬🇧)|(🇩🇪)|(🇫🇷)|(🇷🇺)|(英国)|(德国)|(法国)|(俄罗斯)|(UK)|(Germany)|(France)|(Russia)"    
+    }
   ],
   "route": {
     "auto_detect_interface": true,
@@ -344,7 +367,6 @@
       },
       { "action": "route", "rule_set": "telegram", "outbound": "Proxy" },
       {
-        "action": "bypass",
         "rule_set":[
           "apple_cn",
           "cn_apple_cdn",
@@ -413,7 +435,7 @@
       }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
+      { "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
           "geoip-cn",
