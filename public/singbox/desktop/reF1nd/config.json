@@ -194,13 +194,12 @@
       "type": "selector",
       "tag": "Proxy",
       "outbounds": [
-        "🇦🇺 澳洲节点",
         "🇸🇬 新加坡节点",
         "🇺🇸 美国节点",
         "🇭🇰 香港节点",
         "🇪🇺 欧洲节点"
       ],
-      "default": "🇦🇺 澳洲节点"
+      "default": "🇸🇬 新加坡节点"
     },
     {
       "type": "selector",
@@ -217,23 +216,10 @@
       "type": "selector",
       "tag": "AI",
       "outbounds": [
-        "🇦🇺 澳洲节点",
         "🇸🇬 新加坡节点",
         "🇺🇸 美国节点",
         "🇪🇺 欧洲节点"    
       ],
-      "default": "🇦🇺 澳洲节点"
-    },
-    {
-      "type": "loadbalance",
-      "tag": "🇦🇺 澳洲节点",
-      "strategy": "consistent-hashing",  
-      "url": "http://latency-test.skk.moe/endpoint",
-      "providers": [
-        "N",  
-        "L"
-      ],
-      "include": "(🇦🇺)|(Au)|(Australia)"
     },
     {
       "type": "urltest",
