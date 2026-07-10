@@ -107,10 +107,10 @@
       },
       {
         "rule_set": [
-          "geosite-cn",
           "steam@cn",
           "game_download",
-          "category-games@cn"
+          "category-games@cn",
+          "geolocation-cn"
         ],
         "server": "dns_ali"
       },
@@ -306,7 +306,6 @@
         "no_drop": true
       },
       { 
-        "action": "bypass",
         "ip_is_private": true, 
         "outbound": "direct" 
       },
@@ -325,7 +324,6 @@
         "outbound": "Proxy"
       },
       {
-        "action": "bypass",
         "rule_set":[
           "apple_cn",
           "cn_apple_cdn",
@@ -374,12 +372,11 @@
         ],
         "outbound": "Proxy"
       },    
-      { "action": "bypass", "rule_set": "lan", "outbound": "direct"},
+      { "rule_set": "lan", "outbound": "direct"},
       {
         "rule_set": [
           "domestic",
           "non_ip_direct",
-          "geosite-cn",
           "geolocation-cn"
         ],
         "outbound": "direct"
@@ -392,9 +389,7 @@
       { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
-          "geoip-cn",
-          "ip_domestic",
-          "china_ip"
+          "geoip-cn"
         ],
         "outbound": "direct"
       }
