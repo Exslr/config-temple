@@ -414,7 +414,6 @@
         "rule_set": [
           "domestic",
           "non_ip_direct",
-          "geosite-cn",
           "geolocation-cn"
         ],
         "outbound": "direct"
@@ -424,9 +423,7 @@
       { "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
-          "geoip-cn",
-          "ip_domestic",
-          "china_ip"
+          "geoip-cn"
         ],
         "outbound": "direct"
       }
@@ -645,14 +642,6 @@
         "type": "remote",
         "format": "binary",
         "url": "https://ruleset.exslr.io/singbox/binary/route/china_ip.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "geosite-cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/geosite-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
