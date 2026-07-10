@@ -107,10 +107,10 @@
       },
       {
         "rule_set": [
-          "geosite-cn",
           "steam@cn",
           "game_download",
-          "category-games@cn"
+          "category-games@cn",
+          "geolocation-cn"
         ],
         "server": "dns_ali"
       },
