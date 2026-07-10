@@ -105,7 +105,7 @@
           "steam@cn",
           "game_download",
           "category-games@cn",
-          "geosite-cn"
+          "geolocation-cn"
         ],
         "server": "dns_ali"
       },
@@ -314,7 +314,6 @@
         "no_drop": true
       },
       { 
-        "action": "bypass",
         "ip_is_private": true, 
         "outbound": "direct" 
       },
@@ -345,7 +344,6 @@
       },
       { "action": "route", "rule_set": "telegram", "outbound": "Proxy" },
       {
-        "action": "bypass",
         "rule_set":[
           "apple_cn",
           "cn_apple_cdn",
@@ -407,7 +405,6 @@
         "rule_set": [
           "domestic",
           "non_ip_direct",
-          "geosite-cn",
           "geolocation-cn"
         ],
         "outbound": "direct"
@@ -654,14 +651,6 @@
         "type": "remote",
         "format": "binary",
         "url": "https://ruleset.exslr.io/singbox/binary/route/china_ip.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "geosite-cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/geosite-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
