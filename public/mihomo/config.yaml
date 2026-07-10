@@ -231,11 +231,8 @@ rules:
   - DOMAIN-SUFFIX,p2p.qq.com,REJECT
   - DOMAIN,p.tencentmusic.com,REJECT
   # > 流媒体
-  - RULE-SET,bytedance,DIRECT,no-resolve
+  - RULE-SET,bytedance,DIRECT
   - RULE-SET,tiktok,Proxy
-  - RULE-SET,stream_us,🇺🇸 美国节点
-  - RULE-SET,stream_hk,🇭🇰 香港节点
-  - RULE-SET,stream_eu,🇪🇺 欧洲节点
   - RULE-SET,stream,Streaming
   # > GitHub
   - RULE-SET,my_git,Proxy,no-resolve
@@ -243,7 +240,7 @@ rules:
   - RULE-SET,ai,AI
   - RULE-SET,apple_intelligence,AI
   # > Telegram
-  - RULE-SET,telegram_nonip,Proxy,no-resolve
+  - RULE-SET,telegram_nonip,Proxy
   # > 苹果
   - RULE-SET,apple_cdn,DIRECT
   - RULE-SET,apple_cn,DIRECT
@@ -263,25 +260,21 @@ rules:
   - RULE-SET,cdn,Proxy
   # > 内网域名
   - RULE-SET,lan_nonip,DIRECT
-  # > 常见国内域名
-  - RULE-SET,domestic_nonip,DIRECT
   # > 常见国外域名
   - RULE-SET,global_nonip,Proxy
-  # > 国内IP
+  # > 常见国内域名
+  - RULE-SET,domestic_nonip,DIRECT
   - RULE-SET,direct_nonip,DIRECT
+  # > GEO库
+  - RULE-SET,geolocation_cn,DIRECT
   # > IP类
-  - RULE-SET,stream_us_ip,🇺🇸 美国节点
-  - RULE-SET,stream_hk_ip,🇭🇰 香港节点
-  - RULE-SET,stream_eu_ip,🇪🇺 欧洲节点
   - RULE-SET,stream_ip,Streaming
   - RULE-SET,wechat_ip,DIRECT
   - RULE-SET,telegram_ip,Proxy
   - RULE-SET,lan_ip,DIRECT
   - RULE-SET,domestic_ip,DIRECT
-  - RULE-SET,china_ip,DIRECT
   # > GEO库
   - GEOIP,CN,DIRECT
-  - RULE-SET,geolocation_cn,DIRECT
   # > 兜底
   - MATCH,Proxy
 
@@ -301,22 +294,6 @@ rule-providers:
     <<: *common
     path: ./ruleset/non_ip/tiktok.list
     url: "https://ruleset.exslr.io/mihomo/geosite/tiktok.list"
-  stream_us:
-    <<: *common
-    path: ./ruleset/non_ip/stream_us.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_us.list
-  stream_hk:
-    <<: *common
-    path: ./ruleset/non_ip/stream_hk.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_hk.list"
-  stream_eu:
-    <<: *common
-    path: ./ruleset/non_ip/stream_eu.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_eu.list"
-  stream_tw:
-    <<: *common
-    path: ./ruleset/non_ip/stream_tw.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/stream_tw.list"
   stream:
     <<: *common
     path: ./ruleset/non_ip/stream.list
@@ -401,22 +378,6 @@ rule-providers:
     <<: *common
     path: ./ruleset/non_ip/direct.list
     url: "https://ruleset.exslr.io/mihomo/non_ip/direct.list"
-  stream_us_ip:
-    <<: *common
-    path: ./ruleset/ip/stream_us.list
-    url: "https://ruleset.exslr.io/mihomo/ip/stream_us.list"
-  stream_hk_ip:
-    <<: *common
-    path: ./ruleset/ip/stream_hk.list
-    url: "https://ruleset.exslr.io/mihomo/ip/stream_hk.list"
-  stream_eu_ip:
-    <<: *common
-    path: ./ruleset/ip/stream_eu.list
-    url: "https://ruleset.exslr.io/mihomo/ip/stream_eu.list"
-  stream_tw_ip:
-    <<: *common
-    path: ./ruleset/ip/stream_tw.list
-    url: "https://ruleset.exslr.io/mihomo/ip/stream_tw.list"
   stream_ip:
     <<: *common
     path: ./ruleset/ip/stream.list
@@ -447,37 +408,37 @@ rule-providers:
     url: "https://ruleset.exslr.io/mihomo/geosite/geolocation-cn.list"
   always_realip:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/always_realip.list
     url: "https://ruleset.exslr.io/mihomo/dns/always_realip.list"
   alibaba_dns:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/alibaba.list
     url: "https://ruleset.exslr.io/mihomo/dns/alibaba.list"
   bilibili_dns:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/bilibili.list
     url: "https://ruleset.exslr.io/mihomo/dns/bilibili.list"
   fake_ip_filter:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/fake_ip_filter.list
     url: "https://ruleset.exslr.io/mihomo/dns/fake_ip_filter.list"
   hotspot_captive_portal:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/hotspot_captive_portal.list
     url: "https://ruleset.exslr.io/mihomo/dns/hotspot_captive_portal.list"
   lan_with_realip:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/lan_with_realip.list
     url: "https://ruleset.exslr.io/mihomo/dns/lan_with_realip.list"
   lan_without_real_ip:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/lan_without_real_ip.list
     url: "https://ruleset.exslr.io/mihomo/dns/lan_without_real_ip.list"
   tencent_dns:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/tencent.list
     url: "https://ruleset.exslr.io/mihomo/dns/tencent.list"
   xiaomi_dns:
     <<: *common
-    path: ./ruleset/dns/bytedance.list
+    path: ./ruleset/dns/xiaomi.list
     url: "https://ruleset.exslr.io/mihomo/dns/xiaomi.list"
