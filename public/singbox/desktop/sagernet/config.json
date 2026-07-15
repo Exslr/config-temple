@@ -43,14 +43,6 @@
         "type": "local"
       },
       {
-        "tag": "tlm",
-        "type": "https",
-        "server": "wrecking7857.com",
-        "server_port": 44443,
-        "path":"/dns-query/5cd1b6ea-abc9-4dd2-9328-d2232218066c",
-        "domain_resolver": "dns_ali"
-      },
-      {
         "type": "fakeip",
         "tag": "fakeip",
         "inet4_range": "198.18.0.0/15",
@@ -69,13 +61,6 @@
       {
         "rule_set": "always_realip",
         "server": "dns_local"
-      },
-      {
-        "domain_suffix": [
-          "hx54r5683.sbs",
-          "xu84r0qsh.sbs"
-        ],
-        "server": "tlm"
       },
       {
         "rule_set": "alibaba_dns",
@@ -118,13 +103,6 @@
           "injections.adguard.org"
         ],
         "server": "dns_local"
-      },
-      {
-        "rule_set": [
-          "always_direct",
-          "skip_proxy"
-        ],
-        "server": "dns_ali"
       },
       {
         "query_type": [
