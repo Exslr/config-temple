@@ -6,25 +6,18 @@
   "dns": {
     "servers": [
       {
-        "type": "fakeip",
-        "tag": "fakeip",
-        "inet4_range": "198.18.0.0/15"
-      },
-      {
         "tag": "dns_hosts",
         "type": "hosts",
         "predefined": {
           "dns.alidns.com": ["223.5.5.5", "223.6.6.6"],
-          "dns.google": ["8.8.8.8", "8.8.4.4"],
           "doh.pub": ["119.29.29.29", "1.12.12.12"]
         }
       },
       {
         "tag": "dns_proxy",
         "type": "https",
-        "server": "dns.google",
+        "server": "8.8.8.8",
         "path": "/dns-query",
-        "domain_resolver": "dns_hosts",
         "detour": "Proxy"
       },
       {
@@ -48,6 +41,12 @@
       {
         "tag": "dns_local",
         "type": "local"
+      },
+      {
+        "type": "fakeip",
+        "tag": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
       }
     ],
     "rules": [
@@ -106,23 +105,15 @@
         "server": "dns_local"
       },
       {
-        "rule_set": [
-          "steam@cn",
-          "game_download",
-          "category-games@cn",
-          "geolocation-cn"
-        ],
-        "server": "dns_ali"
-      },
-      {
         "query_type": [
-          "A"
+          "A",
+          "AAAA"
         ],
         "server": "fakeip"
       }
     ],
     "independent_cache": true,
-    "final": "dns_proxy",
+    "final": "dns_ali",
     "strategy": "ipv4_only"
   },
   "inbounds": [
