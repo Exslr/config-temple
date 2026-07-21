@@ -470,10 +470,10 @@
   <div class="grain"></div>
   <div class="sidebar liquid-glass" id="sidebar">
     <div class="sidebar-label">sites</div>
-    <a class="side-item" id="sideHome" href="https://exslr.io">
+    <a class="side-item" id="sideHome" href="https://exslr.com">
       <span class="side-icon">🏠</span><span class="side-text">home</span>
     </a>
-    <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.io">
+    <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.com">
       <span class="side-icon">📋</span><span class="side-text">ruleset</span>
     </a>
     <a class="side-item active" id="sideConfig" href="/">
@@ -483,8 +483,8 @@
       </span>
     </a>
     <div class="side-sub" id="sideSub">
-      <a class="side-sub-item" id="subSingbox" href="https://config.exslr.io/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
-      <a class="side-sub-item" id="subSurge" href="https://config.exslr.io/surge.html"><img src="pic/surge.webp" alt="">surge</a>
+      <a class="side-sub-item" id="subSingbox" href="https://config.exslr.com/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
+      <a class="side-sub-item" id="subSurge" href="https://config.exslr.com/surge.html"><img src="pic/surge.webp" alt="">surge</a>
     </div>
     <a class="side-item" href="http://sing-box-dashboard.sagernet.org" target="_blank">
       <span class="side-icon">📊</span><span class="side-text">dashboard</span>
@@ -503,16 +503,16 @@
   </div>
 
   <div class="navbar liquid-glass" id="navbar">
-    <a class="navbar-brand" href="https://exslr.io">
+    <a class="navbar-brand" href="https://exslr.com">
       <div class="navbar-brand-mark"><img src="/pic/exslr_logo.webp" alt="exslr"></div>
       <div class="navbar-brand-text grad-text">exslr</div>
     </a>
     <div class="nav-links">
       <a class="nav-link active grad-text" id="linkConfig" href="/">config</a>
-      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.io">ruleset</a>
+      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.com">ruleset</a>
     </div>
     <div class="nav-spacer"></div>
-    <a class="nav-home" href="https://exslr.io"><span>🏠</span></a>
+    <a class="nav-home" href="https://exslr.com"><span>🏠</span></a>
     <div class="nav-toggle" id="themeToggle"><span id="themeIcon">☀️</span></div>
   </div>
 
@@ -571,7 +571,7 @@
               </div>
             </div>
             <div class="card-foot">
-                <a class="card-btn grad-text" href="https://config.exslr.io/mihomo/config.yaml">查看配置 <span class="arrow">→</span></a>
+                <a class="card-btn grad-text" href="https://config.exslr.com/mihomo/config.yaml">查看配置 <span class="arrow">→</span></a>
             </div>
           </div>
 
@@ -710,13 +710,13 @@
     const body = document.body;
     const toggle = document.getElementById('themeToggle');
     const icon = document.getElementById('themeIcon');
-    // cookie-based theme persistence — shared across *.exslr.io subdomains
+    // cookie-based theme persistence — shared across *.exslr.com subdomains
     function getThemeCookie() {
       const m = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
       return m ? m[1] : 'light';
     }
     function setThemeCookie(v) {
-      document.cookie = 'theme=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'theme=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     function applyTheme(light) {
       body.setAttribute('data-theme', light ? 'light' : 'dark');
@@ -738,13 +738,13 @@
     const hamburger = document.getElementById('hamburger');
     let isPinned = false;
 
-    // sidebar state cookie — shared across *.exslr.io subdomains
+    // sidebar state cookie — shared across *.exslr.com subdomains
     function getSidebarCookie() {
       const m = document.cookie.match(/(?:^|;\s*)sb=([^;]*)/);
       return m ? m[1] : null;
     }
     function setSidebarCookie(v) {
-      document.cookie = 'sb=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'sb=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
 
     function setPin(pin) {
@@ -795,7 +795,7 @@
       return m ? m[1] : null;
     }
     function setConfigSubCookie(v) {
-      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'cfgsub=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     const savedCfg = getConfigSubCookie();
     if (savedCfg === 'open' || (!savedCfg && /singbox|surge/.test(location.pathname))) {
