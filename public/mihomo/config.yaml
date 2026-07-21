@@ -289,156 +289,156 @@ rule-providers:
   bytedance:
     <<: *common
     path: ./ruleset/dns/bytedance.list
-    url: "https://ruleset.exslr.io/mihomo/dns/bytedance.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/bytedance.list"
   tiktok:
     <<: *common
     path: ./ruleset/non_ip/tiktok.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/tiktok.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/tiktok.list"
   stream:
     <<: *common
     path: ./ruleset/non_ip/stream.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/stream.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/stream.list"
   my_git:
     <<: *common
     path: ./ruleset/non_ip/my_git.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/my_git.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/my_git.list"
   ai:
     <<: *common
     path: ./ruleset/non_ip/ai.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/ai.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/ai.list"
   apple_intelligence:
     <<: *common
     path: ./ruleset/non_ip/apple_intelligence.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_intelligence.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/apple_intelligence.list"
   telegram_nonip:
     <<: *common
     path: ./ruleset/non_ip/telegram.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/telegram.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/telegram.list"
   apple_cdn:
     <<: *common
     path: ./ruleset/domainset/apple_cdn.list
-    url: "https://ruleset.exslr.io/mihomo/domainset/apple_cdn.list"
+    url: "https://ruleset.exslr.com/mihomo/domainset/apple_cdn.list"
   apple_cn:
     <<: *common
     path: ./ruleset/non_ip/apple_cn.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_cn.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/apple_cn.list"
   apple_services:
     <<: *common
     path: ./ruleset/non_ip/apple_services.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/apple_services.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/apple_services.list"
   steam@cn:
     <<: *common
     path: ./ruleset/geosite/steam@cn.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/steam@cn.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/steam@cn.list"
   game_download:
     <<: *common
     path: ./ruleset/geosite/game_download.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/game_download.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/game_download.list"
   category_games_cn:
     <<: *common
     path: ./ruleset/geosite/category_games_cn.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/category-games@cn.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/category-games@cn.list"
   category_games:
     <<: *common
     path: ./ruleset/geosite/category_games.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/category-games.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/category-games.list"
   download_domain:
     <<: *common
     path: ./ruleset/domainset/download.list
-    url: "https://ruleset.exslr.io/mihomo/domainset/download.list"
+    url: "https://ruleset.exslr.com/mihomo/domainset/download.list"
   microsoft_cdn:
     <<: *common
     path: ./ruleset/non_ip/microsoft_cdn.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/microsoft_cdn.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/microsoft_cdn.list"
   microsoft:
     <<: *common
     path: ./ruleset/non_ip/microsoft.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/microsoft.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/microsoft.list"
   cdn_domain:
     <<: *common
     path: ./ruleset/domainset/cdn.list
-    url: "https://ruleset.exslr.io/mihomo/domainset/cdn.list"
+    url: "https://ruleset.exslr.com/mihomo/domainset/cdn.list"
   cdn:
     <<: *common
     path: ./ruleset/non_ip/cdn.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/cdn.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/cdn.list"
   lan_nonip:
     <<: *common
     path: ./ruleset/non_ip/lan.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/lan.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/lan.list"
   domestic_nonip:
     <<: *common
     path: ./ruleset/non_ip/domestic.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/domestic.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/domestic.list"
   global_nonip:
     <<: *common
     path: ./ruleset/non_ip/global.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/global.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/global.list"
   direct_nonip:
     <<: *common
     path: ./ruleset/non_ip/direct.list
-    url: "https://ruleset.exslr.io/mihomo/non_ip/direct.list"
+    url: "https://ruleset.exslr.com/mihomo/non_ip/direct.list"
   stream_ip:
     <<: *common
     path: ./ruleset/ip/stream.list
-    url: "https://ruleset.exslr.io/mihomo/ip/stream.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/stream.list"
   wechat_ip:
     <<: *common
     path: ./ruleset/ip/wechat.list
-    url: "https://ruleset.exslr.io/mihomo/ip/wechat.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/wechat.list"
   telegram_ip:
     <<: *common
     path: ./ruleset/ip/telegram.list
-    url: "https://ruleset.exslr.io/mihomo/ip/telegram.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/telegram.list"
   lan_ip:
     <<: *common
     path: ./ruleset/ip/lan.list
-    url: "https://ruleset.exslr.io/mihomo/ip/lan.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/lan.list"
   domestic_ip:
     <<: *common
     path: ./ruleset/ip/domestic.list
-    url: "https://ruleset.exslr.io/mihomo/ip/domestic.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/domestic.list"
   china_ip:
     <<: *common
     path: ./ruleset/ip/china_ip.list
-    url: "https://ruleset.exslr.io/mihomo/ip/china_ip.list"
+    url: "https://ruleset.exslr.com/mihomo/ip/china_ip.list"
   geolocation_cn:
     <<: *common
     path: ./ruleset/geosite/geolocation_cn.list
-    url: "https://ruleset.exslr.io/mihomo/geosite/geolocation-cn.list"
+    url: "https://ruleset.exslr.com/mihomo/geosite/geolocation-cn.list"
   always_realip:
     <<: *common
     path: ./ruleset/dns/always_realip.list
-    url: "https://ruleset.exslr.io/mihomo/dns/always_realip.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/always_realip.list"
   alibaba_dns:
     <<: *common
     path: ./ruleset/dns/alibaba.list
-    url: "https://ruleset.exslr.io/mihomo/dns/alibaba.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/alibaba.list"
   bilibili_dns:
     <<: *common
     path: ./ruleset/dns/bilibili.list
-    url: "https://ruleset.exslr.io/mihomo/dns/bilibili.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/bilibili.list"
   fake_ip_filter:
     <<: *common
     path: ./ruleset/dns/fake_ip_filter.list
-    url: "https://ruleset.exslr.io/mihomo/dns/fake_ip_filter.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/fake_ip_filter.list"
   hotspot_captive_portal:
     <<: *common
     path: ./ruleset/dns/hotspot_captive_portal.list
-    url: "https://ruleset.exslr.io/mihomo/dns/hotspot_captive_portal.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/hotspot_captive_portal.list"
   lan_with_realip:
     <<: *common
     path: ./ruleset/dns/lan_with_realip.list
-    url: "https://ruleset.exslr.io/mihomo/dns/lan_with_realip.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/lan_with_realip.list"
   lan_without_real_ip:
     <<: *common
     path: ./ruleset/dns/lan_without_real_ip.list
-    url: "https://ruleset.exslr.io/mihomo/dns/lan_without_real_ip.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/lan_without_real_ip.list"
   tencent_dns:
     <<: *common
     path: ./ruleset/dns/tencent.list
-    url: "https://ruleset.exslr.io/mihomo/dns/tencent.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/tencent.list"
   xiaomi_dns:
     <<: *common
     path: ./ruleset/dns/xiaomi.list
-    url: "https://ruleset.exslr.io/mihomo/dns/xiaomi.list"
+    url: "https://ruleset.exslr.com/mihomo/dns/xiaomi.list"
