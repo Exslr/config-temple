@@ -509,20 +509,20 @@
   <div class="grain"></div>
   <div class="sidebar liquid-glass" id="sidebar">
     <div class="sidebar-label">sites</div>
-    <a class="side-item" id="sideHome" href="https://exslr.io">
+    <a class="side-item" id="sideHome" href="https://exslr.com">
       <span class="side-icon">🏠</span><span class="side-text">home</span>
     </a>
-    <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.io">
+    <a class="side-item" id="sideRuleset" href="https://ruleset.exslr.com">
       <span class="side-icon">📋</span><span class="side-text">ruleset</span>
     </a>
-    <a class="side-item active" id="sideConfig" href="https://config.exslr.io">
+    <a class="side-item active" id="sideConfig" href="https://config.exslr.com">
       <span class="side-icon">⚙️</span><span class="side-text">config</span>
       <span class="side-chevron" onclick="toggleConfigSub(event)">
         <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg>
       </span>
     </a>
     <div class="side-sub" id="sideSub">
-      <a class="side-sub-item" id="subSingbox" href="https://config.exslr.io/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
+      <a class="side-sub-item" id="subSingbox" href="https://config.exslr.com/singbox.html"><img src="pic/singbox.webp" alt="">sing-box</a>
       <a class="side-sub-item active" id="subSurge" href="/"><img src="pic/surge.webp" alt="">surge</a>
     </div>
     <a class="side-item" href="http://sing-box-dashboard.sagernet.org" target="_blank">
@@ -542,16 +542,16 @@
   </div>
 
   <div class="navbar liquid-glass" id="navbar">
-    <a class="navbar-brand" href="https://exslr.io">
+    <a class="navbar-brand" href="https://exslr.com">
       <div class="navbar-brand-mark"><img src="/pic/exslr_logo.webp" alt="exslr"></div>
       <div class="navbar-brand-text grad-text">exslr</div>
     </a>
     <div class="nav-links">
-      <a class="nav-link active grad-text" id="linkConfig" href="https://config.exslr.io">config</a>
-      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.io">ruleset</a>
+      <a class="nav-link active grad-text" id="linkConfig" href="https://config.exslr.com">config</a>
+      <a class="nav-link grad-text" id="linkRuleset" href="https://ruleset.exslr.com">ruleset</a>
     </div>
     <div class="nav-spacer"></div>
-    <a class="nav-home" href="https://exslr.io"><span>🏠</span></a>
+    <a class="nav-home" href="https://exslr.com"><span>🏠</span></a>
     <div class="nav-toggle" id="themeToggle"><span id="themeIcon">☀️</span></div>
   </div>
 
@@ -576,7 +576,7 @@
           <div id="articleContent" class="article-content">
             <p>以下是各平台（移动端 / 桌面端 / tvOS）的完整配置文件，点击展开对应目录，点击文件在新标签页打开原始内容。</p>
             <p>将自己的代理服务提供商链接（Proxy Provider URL）填入配置文件<code>总策略组</code>中的<code>policy-path=</code>之后即可使用，也可以自行创建其他策略组。</p>
-            <p>请在<code>模块</code>部分导入<a href="https://ruleset.exslr.io/surge/modules/local_dns_mapping.sgmodule" target="_blank"><code>Local_DNS_Mapping</code></a>模块，以开启DNS分流。</p>
+            <p>请在<code>模块</code>部分导入<a href="https://ruleset.exslr.com/surge/modules/local_dns_mapping.sgmodule" target="_blank"><code>Local_DNS_Mapping</code></a>模块，以开启DNS分流。</p>
           </div>
 
           <div class="tree-container" id="tree-surge-config" style="border-top: 1px solid var(--glass-edge-bottom); margin-top: 1.2rem; padding-top: 1rem;">
@@ -797,13 +797,13 @@
     const body = document.body;
     const toggle = document.getElementById('themeToggle');
     const icon = document.getElementById('themeIcon');
-    // cookie-based theme persistence — shared across *.exslr.io subdomains
+    // cookie-based theme persistence — shared across *.exslr.com subdomains
     function getThemeCookie() {
       const m = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
       return m ? m[1] : 'light';
     }
     function setThemeCookie(v) {
-      document.cookie = 'theme=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'theme=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     function applyTheme(light) {
       body.setAttribute('data-theme', light ? 'light' : 'dark');
@@ -825,13 +825,13 @@
     const hamburger = document.getElementById('hamburger');
     let isPinned = false;
 
-    // sidebar state cookie — shared across *.exslr.io subdomains
+    // sidebar state cookie — shared across *.exslr.com subdomains
     function getSidebarCookie() {
       const m = document.cookie.match(/(?:^|;\s*)sb=([^;]*)/);
       return m ? m[1] : null;
     }
     function setSidebarCookie(v) {
-      document.cookie = 'sb=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'sb=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
 
     function setPin(pin) {
@@ -882,7 +882,7 @@
       return m ? m[1] : null;
     }
     function setConfigSubCookie(v) {
-      document.cookie = 'cfgsub=' + v + '; domain=.exslr.io; path=/; max-age=2592000; SameSite=Lax; Secure';
+      document.cookie = 'cfgsub=' + v + '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
     }
     const savedCfg = getConfigSubCookie();
     if (savedCfg === 'open' || (!savedCfg && /singbox|surge/.test(location.pathname))) {
