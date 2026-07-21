@@ -424,7 +424,7 @@
         "tag": "domainset_cdn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/domainset_cdn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domainset_cdn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -432,7 +432,7 @@
         "tag": "non_ip_cdn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/non_ip_cdn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_cdn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -440,7 +440,7 @@
         "tag": "stream",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/stream.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/stream.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -448,7 +448,7 @@
         "tag": "ip_stream",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_stream.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_stream.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -456,7 +456,7 @@
         "tag": "tiktok",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/tiktok.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/tiktok.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -464,7 +464,7 @@
         "tag": "github",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/github.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/github.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }, 
@@ -472,7 +472,7 @@
         "tag": "non_ip_ai",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/non_ip_ai.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_ai.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -480,7 +480,7 @@
         "tag": "apple_intelligence",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/apple_intelligence.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_intelligence.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },  
@@ -488,7 +488,7 @@
         "tag": "telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/telegram.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/telegram.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -496,7 +496,7 @@
         "tag": "ip_telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_telegram.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_telegram.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -504,7 +504,7 @@
         "tag": "cn_apple_cdn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/cn_apple_cdn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/cn_apple_cdn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },   
@@ -512,7 +512,7 @@
         "tag": "apple_cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/apple_cn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -520,7 +520,7 @@
         "tag": "apple_services",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/apple_services.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_services.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -528,7 +528,7 @@
         "tag": "domainset_download",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/domainset_download.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domainset_download.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -536,7 +536,7 @@
         "tag": "game_download",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/game_download.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/game_download.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },    
@@ -544,7 +544,7 @@
         "tag": "steam@cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/steam@cn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/steam@cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -552,7 +552,7 @@
         "tag": "category-games@cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/category-games@cn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/category-games@cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -560,7 +560,7 @@
         "tag": "category-games",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/category-games.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/category-games.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }, 
@@ -568,7 +568,7 @@
         "tag": "microsoft_cdn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/microsoft_cdn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/microsoft_cdn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },      
@@ -576,7 +576,7 @@
         "tag": "microsoft",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/microsoft.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/microsoft.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },         
@@ -584,7 +584,7 @@
         "tag": "lan",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/lan.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/lan.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -592,7 +592,7 @@
         "tag": "ip_lan",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_lan.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_lan.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -600,7 +600,7 @@
         "tag": "domestic",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/domestic.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domestic.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -608,7 +608,7 @@
         "tag": "non_ip_direct",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/non_ip_direct.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_direct.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -616,7 +616,7 @@
         "tag": "non_ip_global",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/non_ip_global.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_global.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -624,7 +624,7 @@
         "tag": "ip_domestic",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/ip_domestic.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_domestic.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -632,7 +632,7 @@
         "tag": "china_ip",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/china_ip.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/china_ip.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -640,7 +640,7 @@
         "tag": "geolocation-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/geolocation-cn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -648,7 +648,7 @@
         "tag": "alibaba_dns",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/alibaba.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/alibaba.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -656,7 +656,7 @@
         "tag": "tencent_dns",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/tencent.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/tencent.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -664,7 +664,7 @@
         "tag": "bilibili_dns",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/bilibili.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/bilibili.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -672,7 +672,7 @@
         "tag": "xiaomi_dns",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/xiaomi.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/xiaomi.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -680,7 +680,7 @@
         "tag": "bytedance",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/bytedance.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/bytedance.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -688,7 +688,7 @@
         "tag": "hotspot_captive_portal",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/hostpot_captive_portal.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/hostpot_captive_portal.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -696,7 +696,7 @@
         "tag": "lan_without_real_ip",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/lan_without_real_ip.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/lan_without_real_ip.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -704,7 +704,7 @@
         "tag": "lan_with_realip",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/lan_with_realip.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/lan_with_realip.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -712,7 +712,7 @@
         "tag": "always_realip",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/dns/always_realip.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/always_realip.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },      
@@ -720,7 +720,7 @@
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.io/singbox/binary/route/geoip-cn.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/geoip-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }
