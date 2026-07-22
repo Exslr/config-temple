@@ -397,8 +397,7 @@
       {
         "rule_set": [
           "domestic",
-          "non_ip_direct",
-          "geolocation-cn"
+          "non_ip_direct"
         ],
         "outbound": "direct"
       }, 
@@ -408,8 +407,7 @@
       {
         "action": "route",
         "rule_set": [
-          "geosite-gfw",
-          "geolocation-!cn"
+          "geosite-gfw"
         ],
         "outbound": "Proxy"
       }
@@ -648,14 +646,6 @@
         "update_interval": "24h"
       },
       {
-        "tag": "geolocation-cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
         "tag": "alibaba_dns",
         "type": "remote",
         "format": "binary",
@@ -727,14 +717,6 @@
         "download_detour": "direct",
         "update_interval": "24h"
       },      
-      {
-        "tag": "geolocation-!cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-!cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
       {
         "tag": "geosite-gfw",
         "type": "remote",
