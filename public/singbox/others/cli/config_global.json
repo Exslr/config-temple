@@ -69,8 +69,8 @@
     },
     {"tag": "example 01", "type": "anytls", "min_idle_session": "你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
     { "tag": "example 02", "type":"snell", "server":"你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
-    ],
-    "route": {
+  ],
+  "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "dns_ali",
     "final": "Proxy",
