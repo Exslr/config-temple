@@ -113,7 +113,7 @@
       }
     ],
     "independent_cache": true,
-    "final": "dns_ali",
+    "final": "dns_proxy",
     "strategy": "ipv4_only"
   },
   "inbounds": [
@@ -165,9 +165,9 @@
   ],
   "outbounds": [
     {
-        "type": "direct",
-        "tag": "direct",
-        "domain_resolver": "dns_ali"
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns_ali"
     },
     {
       "type": "selector",
@@ -245,13 +245,13 @@
         "example 02"
       ]
     },
-    {"tag": "example 01", "type": "anytls", "min_idle_session": "你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
-    { "tag": "example 02", "type":"snell", "server":"你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
+    {"tag": "example 01", "type": "anytls", "min_idle_session": "a 你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
+    { "tag": "example 02", "type":"snell", "server":"a 你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
   ],
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "dns_ali",
-    "final": "direct"
+    "final": "Proxy"
     "rules": [
       {
         "type": "logical",
@@ -310,8 +310,6 @@
         "ip_is_private": true, 
         "outbound": "direct" 
       },
-      { "rule_set": "reject_no_drop", "action": "reject", "method": "default", "no_drop": true},
-      { "rule_set": "reject_drop", "action": "reject", "method": "default", "no_drop": false},
       {
         "action": "route",
         "rule_set": [
@@ -404,14 +402,12 @@
       }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "action": "route", "rule_set": "ip_lan", "outbound": "direct" },
+      { "rule_set": "ip_lan", "outbound": "direct" },
       {
-        "action": "route",
         "rule_set": [
-          "geosite-gfw",
-          "geolocation-!cn"
+          "geoip-cn"
         ],
-        "outbound": "Proxy"
+        "outbound": "direct"
       }
     ],
     "rule_set": [
@@ -431,22 +427,6 @@
         "download_detour": "direct",
         "update_interval": "24h"
       },
-      {
-        "tag": "reject_no_drop",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/reject_no_drop.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "reject_drop",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/reject_drop.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },    
       {
         "tag": "stream",
         "type": "remote",
@@ -728,24 +708,19 @@
         "update_interval": "24h"
       },      
       {
-        "tag": "geolocation-!cn",
+        "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-!cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "geosite-gfw",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geosite-gfw.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/geoip-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }
     ]
   },
   "experimental": {
+    "clash_api": {
+      "default_mode": "Rule"
+    },
     "cache_file": {
       "enabled": true,
       "store_dns": true
