@@ -95,20 +95,14 @@
                 ]
               },
               {
-                "name": "sagernet",
-                "type": "folder",
-                "children": [
-                  {
-                    "name": "config_rule.json",
-                    "type": "file",
-                    "path": "singbox/others/cli/sagernet/config_rule.json"
-                  }
-                ]
-              },
-              {
                 "name": "config_global.json",
                 "type": "file",
                 "path": "singbox/others/cli/config_global.json"
+              },
+              {
+                "name": "config_rule.json",
+                "type": "file",
+                "path": "singbox/others/cli/config_rule.json"
               }
             ]
           },
