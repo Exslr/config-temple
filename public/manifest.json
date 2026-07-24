@@ -58,15 +58,9 @@
             ]
           },
           {
-            "name": "sagernet",
-            "type": "folder",
-            "children": [
-              {
-                "name": "config.json",
-                "type": "file",
-                "path": "singbox/desktop/sagernet/config.json"
-              }
-            ]
+            "name": "config.json",
+            "type": "file",
+            "path": "singbox/desktop/config.json"
           }
         ]
       },
