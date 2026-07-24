@@ -430,6 +430,66 @@
   .tree-node.open > .tree-children { max-height: 2000px; }
   .tree-file .tree-row { padding-left: 6px; }
   .tree-file .tree-chevron { visibility: hidden; }
+  .tree-file.active > .tree-row { background: rgba(201,162,75,0.18); color: var(--ink); }
+
+  /* ===== 就地展开的代码查看器 ===== */
+  .code-viewer {
+    margin-top: 1rem; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--glass-edge-bottom);
+    background: var(--glass-fill);
+    max-height: 0; opacity: 0;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.4s ease;
+  }
+  .code-viewer.open { max-height: 560px; opacity: 1; }
+
+  .code-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px 8px 14px;
+    border-bottom: 1px solid var(--glass-edge-bottom);
+    background: rgba(201,162,75,0.07);
+  }
+  .code-path {
+    flex: 1; min-width: 0;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px;
+    color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .code-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    height: 26px; padding: 0 10px; border: none; border-radius: 999px;
+    background: rgba(201,162,75,0.14); color: var(--ink-dim); cursor: pointer;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5px; letter-spacing: 0.3px;
+    text-decoration: none; flex-shrink: 0;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .code-btn:hover { background: rgba(201,162,75,0.26); color: var(--ink); }
+  .code-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+  .code-body {
+    max-height: 500px; overflow: auto;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; line-height: 1.65;
+    padding: 10px 0;
+  }
+  .code-body::-webkit-scrollbar { width: 8px; height: 8px; }
+  .code-body::-webkit-scrollbar-thumb { background: rgba(201,162,75,0.3); border-radius: 999px; }
+  .code-body::-webkit-scrollbar-track { background: transparent; }
+
+  .code-body table { border-collapse: collapse; width: 100%; }
+  .code-body td { vertical-align: top; padding: 0; }
+  .code-ln {
+    width: 1%; white-space: nowrap; text-align: right;
+    padding: 0 12px 0 14px !important;
+    color: var(--ink-faint); user-select: none;
+    border-right: 1px solid var(--glass-edge-bottom);
+  }
+  .code-src { padding: 0 14px 0 14px !important; white-space: pre; color: var(--ink); }
+
+  /* 轻量高亮配色 */
+  .tk-cmt  { color: var(--ink-faint); font-style: italic; }
+  .tk-sec  { color: var(--gold); font-weight: 600; }
+  .tk-key  { color: var(--link-color); }
+  .tk-str  { color: var(--gold); }
+  .tk-num  { color: var(--link-color); }
+  .tk-bool { color: var(--gold); font-weight: 600; }
 
   .hint { text-align: center; margin-top: 1.6rem; font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3px; animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s both; }
   .site-disclaimer {
@@ -581,7 +641,23 @@
 
           <div class="tree-container" id="tree-surge-config" style="border-top: 1px solid var(--glass-edge-bottom); margin-top: 1.2rem; padding-top: 1rem;">
             <div class="tree-loading">加载中…</div>
-          </div> 
+          </div>
+
+          <div class="code-viewer" id="codeViewer">
+            <div class="code-head">
+              <span class="code-path" id="codePath"></span>
+              <button class="code-btn" id="codeCopy" type="button">
+                <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 5.5v-3a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 11h1.5"/></svg>
+                <span>复制</span>
+              </button>
+              <a class="code-btn" id="codeRaw" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16"><path d="M6.5 3h-3A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3"/><path d="M9.5 2.5H14v4.5M14 2.5L7.5 9"/></svg>
+                <span>原始文件</span>
+              </a>
+            </div>
+            <div class="code-body" id="codeBody"></div>
+          </div>
+        
         </div>
 
         <div class="build-time">最后更新:<span id="buildTimeValue">2026-07-22 20:38 AWST</span></div>
@@ -717,20 +793,14 @@
     (function() {
       const demoManifest = {
         surge: { name: 'surge', type: 'folder', children: [
-          { name: 'mobile', type: 'folder', children: [
-            { name: 'ios', type: 'folder', children: [
-              { name: 'config.conf', type: 'file', path: 'surge/mobile/ios/config.conf' }
-            ]}
+          { name: 'ios', type: 'folder', children: [
+            { name: 'config.conf', type: 'file', path: 'surge/ios/config.conf' }
           ]},
-          { name: 'desktop', type: 'folder', children: [
-            { name: 'mac', type: 'folder', children: [
-              { name: 'config.conf', type: 'file', path: 'surge/desktop/mac/config.conf' }
-            ]}
+          { name: 'mac', type: 'folder', children: [
+            { name: 'config.conf', type: 'file', path: 'surge/mac/config.conf' }
           ]},
-          { name: 'tv', type: 'folder', children: [
-            { name: 'tvos', type: 'folder', children: [
-              { name: 'config.conf', type: 'file', path: 'surge/tv/tvos/config.conf' }
-            ]}
+          { name: 'tvos', type: 'folder', children: [
+            { name: 'config.conf', type: 'file', path: 'surge/tvos/config.conf' }
           ]}
         ]}
       };
@@ -761,17 +831,15 @@
           wrap.appendChild(row);
           wrap.appendChild(childrenWrap);
         } else {
-          const link = document.createElement('a');
-          link.className = 'tree-row';
-          link.href = '/' + node.path;
-          link.target = '_blank';
-          link.rel = 'noopener';
-          link.innerHTML = `
+          const row = document.createElement('div');
+          row.className = 'tree-row';
+          row.innerHTML = `
             <span class="tree-chevron"></span>
             ${fileIcon()}
             <span class="tree-name">${node.name}</span>
           `;
-          wrap.appendChild(link);
+          row.addEventListener('click', () => openFile(node.path, wrap));
+          wrap.appendChild(row);
         }
         return wrap;
       }
@@ -786,6 +854,76 @@
         }
         container.appendChild(buildNode(rootNode, true));
       }
+
+      /* ---------- 代码查看器 ---------- */
+      const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+      // 轻量高亮:先转义,再按 token 包裹 span
+      function highlight(line, isJson) {
+        const raw = esc(line);
+        if (isJson) {
+          return raw
+            .replace(/"(?:[^"\\]|\\.)*"(?=\s*:)/g, m => `<span class="tk-key">${m}</span>`)
+            .replace(/(:\s*)("(?:[^"\\]|\\.)*")/g, (m, p, s) => p + `<span class="tk-str">${s}</span>`)
+            .replace(/\b(true|false|null)\b/g, '<span class="tk-bool">$1</span>')
+            .replace(/(:\s*)(-?\d+(?:\.\d+)?)/g, (m, p, n) => p + `<span class="tk-num">${n}</span>`);
+        }
+        // Surge .conf
+        if (/^\s*[#;]/.test(raw)) return `<span class="tk-cmt">${raw}</span>`;
+        if (/^\s*\[.*\]\s*$/.test(raw)) return `<span class="tk-sec">${raw}</span>`;
+        return raw.replace(/^(\s*[\w.\-*]+)(\s*=)/, '<span class="tk-key">$1</span>$2');
+      }
+
+      const viewer   = document.getElementById('codeViewer');
+      const elPath   = document.getElementById('codePath');
+      const elBody   = document.getElementById('codeBody');
+      const elRaw    = document.getElementById('codeRaw');
+      const elCopy   = document.getElementById('codeCopy');
+      let currentText = '';
+      let currentNode = null;
+
+      function openFile(path, nodeEl) {
+        // 再次点击同一文件 → 收起
+        if (currentNode === nodeEl) {
+          viewer.classList.remove('open');
+          nodeEl.classList.remove('active');
+          currentNode = null;
+          return;
+        }
+        if (currentNode) currentNode.classList.remove('active');
+        currentNode = nodeEl;
+        nodeEl.classList.add('active');
+
+        elPath.textContent = path;
+        elRaw.href = '/' + path;
+        elBody.innerHTML = '<div class="tree-loading" style="padding-left:14px">加载中…</div>';
+        viewer.classList.add('open');
+
+        const isJson = /\.json$/i.test(path);
+        fetch('/' + path)
+          .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
+          .then(text => {
+            currentText = text;
+            const rows = text.replace(/\n$/, '').split('\n').map((ln, i) =>
+              `<tr><td class="code-ln">${i + 1}</td><td class="code-src">${highlight(ln, isJson) || ' '}</td></tr>`
+            ).join('');
+            elBody.innerHTML = `<table>${rows}</table>`;
+            elBody.scrollTop = 0;
+          })
+          .catch(err => {
+            currentText = '';
+            elBody.innerHTML = `<div class="tree-loading" style="padding-left:14px">加载失败 (${err.message})</div>`;
+          });
+      }
+
+      elCopy.addEventListener('click', () => {
+        if (!currentText) return;
+        navigator.clipboard.writeText(currentText).then(() => {
+          const label = elCopy.querySelector('span');
+          label.textContent = '已复制';
+          setTimeout(() => { label.textContent = '复制'; }, 1600);
+        });
+      });
 
       fetch('./manifest.json')
         .then(res => { if (!res.ok) throw new Error('no manifest'); return res.json(); })
