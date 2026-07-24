@@ -75,17 +75,6 @@
         "type": "folder",
         "children": [
           {
-            "name": "andriod",
-            "type": "folder",
-            "children": [
-              {
-                "name": "config.json",
-                "type": "file",
-                "path": "singbox/mobile/andriod/config.json"
-              }
-            ]
-          },
-          {
             "name": "ios",
             "type": "folder",
             "children": [
