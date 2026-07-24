@@ -693,16 +693,39 @@
       let darkVal = 0.0;
       window.setBgDark = function(isDark) { darkVal = isDark ? 1.0 : 0.0; };
 
-      const start = performance.now();
-      function frame() {
-        const t = (performance.now() - start) / 1000;
+      // 累计"实际播放时长":后台暂停期间不计时,回到前台不会跳帧
+      let elapsed = 0, segStart = performance.now();
+
+      function draw() {
+        const t = (elapsed + (performance.now() - segStart)) / 1000;
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, t);
         gl.uniform1f(uDark, darkVal);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
-        requestAnimationFrame(frame);
       }
-      frame();
+
+      // 30fps:整除 60Hz,帧距均匀;丝带流动很慢,观感与 60fps 基本一致
+      const INTERVAL = 1000 / 30;
+      let timer = null;
+
+      function startLoop() {
+        if (timer !== null) return;
+        segStart = performance.now();
+        timer = setInterval(draw, INTERVAL);
+      }
+      function stopLoop() {
+        if (timer === null) return;
+        clearInterval(timer);
+        timer = null;
+        elapsed += performance.now() - segStart;
+      }
+
+      // 页面切到后台时停掉定时器,回来再继续
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop(); else startLoop();
+      });
+
+      startLoop();
     })();
 
     /* ================= 交互逻辑 ================= */
