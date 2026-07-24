@@ -69,6 +69,17 @@
         "type": "folder",
         "children": [
           {
+            "name": "reF1nd",
+            "type": "folder",
+            "children": [
+              {
+                "name": "config.json",
+                "type": "file",
+                "path": "singbox/mobile/reF1nd/config.json"
+              }
+            ]
+          },
+          {
             "name": "config.json",
             "type": "file",
             "path": "singbox/mobile/config.json"
