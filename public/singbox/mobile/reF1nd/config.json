@@ -1,0 +1,745 @@
+{
+  "log": {
+    "level": "error",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_hosts",
+        "type": "hosts",
+        "predefined": {
+          "dns.alidns.com": ["223.5.5.5", "223.6.6.6"],
+          "doh.pub": ["119.29.29.29", "1.12.12.12"]
+        }
+      },
+      {
+        "tag": "dns_proxy",
+        "type": "https",
+        "server": "8.8.8.8",
+        "path": "/dns-query",
+        "detour": "Proxy"
+      },
+      {
+        "tag": "dns_ali",
+        "type": "quic",
+        "server": "dns.alidns.com",
+        "domain_resolver": "dns_hosts"
+      },
+      {
+        "tag": "dns_pub",
+        "type": "https",
+        "server": "doh.pub",
+        "path": "/dns-query",
+        "domain_resolver": "dns_hosts"
+      },
+      {
+        "tag": "dns_bytedance",
+        "type": "udp",
+        "server": "180.184.2.2"       
+      },      
+      {
+        "tag": "dns_local",
+        "type": "local"
+      },
+      {
+        "type": "fakeip",
+        "tag": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "direct",
+        "server": "dns_ali"
+      },
+      {
+        "clash_mode": "Proxy",
+        "server": "dns_proxy"
+      },
+      {
+        "rule_set": "always_realip",
+        "server": "dns_local"
+      },
+      {
+        "rule_set": "alibaba_dns",
+        "server": "dns_ali"
+      },
+      {
+        "rule_set": [
+          "tencent_dns",
+          "bilibili_dns",
+          "xiaomi_dns"
+        ],
+        "server": "dns_pub"
+      },
+      {
+        "rule_set": "bytedance",
+        "server": "dns_bytedance"
+      },
+      {
+        "rule_set": "hotspot_captive_portal",
+        "server": "dns_local"
+      },
+      {
+        "rule_set": [
+          "lan_without_real_ip",
+          "lan_with_realip"
+        ],
+        "server": "dns_local"
+      },
+      {
+        "domain_suffix": [
+          ".m2m",
+          ".local",
+          ".bogon",
+          "miwifi.com",
+          "tplogin.cn",
+          "tendawifi.com",
+          "tplinkwifi.net",
+          "router.asus.com",
+          "local.adguard.org",
+          "injections.adguard.org"
+        ],
+        "server": "dns_local"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "fakeip"
+      }
+    ],
+    "independent_cache": true,
+    "final": "dns_ali",
+    "strategy": "ipv4_only"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.18.0.1/30"
+      ],
+      "route_exclude_address": [
+        "10.0.0.0/8",
+        "14.17.0.0/16", 
+        "17.0.0.0/8",
+        "100.64.0.0/10",
+        "101.224.0.0/12",
+        "127.0.0.0/8",
+        "140.206.0.0/15",
+        "162.14.0.0/16",
+        "162.159.192.0/24",
+        "162.159.193.0/24",
+        "162.159.195.0/24",
+        "169.254.0.0/16",     
+        "172.16.0.0/12",
+        "182.254.0.0/16",
+        "183.60.0.0/15",
+        "192.51.100.0/24",
+        "192.88.99.0/24",
+        "192.168.0.0/16",
+        "203.0.113.0/24",
+        "203.205.128.0/17",
+        "211.99.96.0/19",
+        "224.0.0.0/4"
+      ],
+      "stack": "system",
+      "auto_route": true,
+      "strict_route": true,
+      "route_exclude_address_set": [
+        "ip_domestic",
+        "china_ip"
+      ]
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "::",
+      "listen_port": 7890,
+      "set_system_proxy": false
+    }
+  ],
+  "providers": [
+    {
+      "tag": "N",
+      "type": "remote",
+      "url": "节点链接"
+    },
+    {
+      "tag": "L",
+      "type": "local",
+      "path": "节点json文件路径"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns_ali"
+    },
+    {
+      "type": "selector",
+      "tag": "Proxy",
+      "outbounds": [
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇭🇰 香港节点",
+        "🇪🇺 欧洲节点"
+      ],
+      "default": "🇸🇬 新加坡节点"
+    },
+    {
+      "type": "selector",
+      "tag": "Streaming",
+      "outbounds": [
+        "🇭🇰 香港节点",
+        "🇦🇺 澳洲节点",
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇪🇺 欧洲节点"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "AI",
+      "outbounds": [
+        "🇸🇬 新加坡节点",
+        "🇺🇸 美国节点",
+        "🇪🇺 欧洲节点"    
+      ],
+    },
+    {
+      "type": "urltest",
+      "tag": "🇭🇰 香港节点",
+      "url": "http://latency-test.skk.moe/endpoint",
+      "interval": "10m",
+      "tolerance": 44,
+      "interrupt_exist_connections": false,
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇭🇰)|(香港)|(Hong Kong)"
+    },
+    {
+      "type": "selector",
+      "tag": "🇸🇬 新加坡节点",
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇸🇬)|(新加坡)|(Singapore)"
+    },
+    {
+      "type": "urltest",
+      "tag": "🇺🇸 美国节点",
+      "url": "http://latency-test.skk.moe/endpoint",
+      "interval": "10m",
+      "tolerance": 77,
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇺🇸)|(美国)|(States)|(US)|(USA)"
+    },
+    {
+      "type": "selector",
+      "tag": "🇪🇺 欧洲节点",
+      "interrupt_exist_connections": true,
+      "providers": [
+        "N",  
+        "L"
+      ],
+      "include": "(🇬🇧)|(🇩🇪)|(🇫🇷)|(🇷🇺)|(英国)|(德国)|(法国)|(俄罗斯)|(UK)|(Germany)|(France)|(Russia)"    
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "dns_ali",
+    "final": "direct"
+    "rules": [
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "port": 53
+          },
+          {
+            "protocol": "dns"
+          }
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "domain_suffix": [
+          ".local", 
+          "localhost"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "rule_set":[
+          "bytedance"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "clash_mode": "direct",
+        "outbound": "direct"
+      },
+      {
+        "clash_mode": "Proxy",
+        "outbound": "Proxy"
+      }, 
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "protocol": "quic"
+          },
+          {
+            "network": "udp",
+            "port": 443
+          }
+        ],
+        "action": "reject",
+        "method": "default",
+        "no_drop": true
+      },
+      { 
+        "ip_is_private": true, 
+        "outbound": "direct" 
+      },
+      { "rule_set": "reject_no_drop", "action": "reject", "method": "default", "no_drop": true},
+      { "rule_set": "reject_drop", "action": "reject", "method": "default", "no_drop": false},
+      {
+        "action": "route",
+        "rule_set": [
+          "tiktok"
+        ],
+        "outbound": "Proxy"
+      },
+      { "action": "route", "rule_set": "stream", "outbound": "Streaming" },
+      {
+        "action": "route",
+        "rule_set": [
+          "github"
+        ],
+        "outbound": "Proxy"
+      },        
+      {
+        "action": "route",
+        "rule_set": [
+          "non_ip_ai",
+          "apple_intelligence"
+        ],
+        "outbound": "AI"
+      },
+      { "action": "route", "rule_set": "telegram", "outbound": "Proxy" },
+      {
+        "rule_set":[
+          "apple_cn",
+          "cn_apple_cdn",
+          "apple_services"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "game_download",
+          "steam@cn",
+          "category-games@cn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "action": "route",
+        "rule_set": [
+          "category-games"
+        ],
+        "outbound": "Proxy"        
+      },      
+      {
+        "rule_set": [
+          "microsoft_cdn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "action": "route",
+        "rule_set": [
+          "microsoft"
+        ],
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": [
+          "domainset_download"
+        ],
+        "outbound": "direct"
+      }, 
+      {
+        "action": "route",
+        "rule_set": [
+          "domainset_cdn",
+          "non_ip_cdn"
+        ],
+        "outbound": "Proxy"
+      },
+      {
+        "action": "route",
+        "rule_set": [
+          "non_ip_global"
+        ],
+        "outbound": "Proxy"
+      },    
+      { "rule_set": "lan", "outbound": "direct"},
+      {
+        "rule_set": [
+          "domestic",
+          "non_ip_direct"
+        ],
+        "outbound": "direct"
+      }, 
+      { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
+      { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
+      { "action": "route", "rule_set": "ip_lan", "outbound": "direct" },
+      {
+        "action": "route",
+        "rule_set": [
+          "geosite-gfw"
+        ],
+        "outbound": "Proxy"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "domainset_cdn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domainset_cdn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "non_ip_cdn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_cdn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "reject_no_drop",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/reject_no_drop.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "reject_drop",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/reject_drop.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },    
+      {
+        "tag": "stream",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/stream.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "ip_stream",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_stream.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "tiktok",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/tiktok.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "github",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/github.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      }, 
+      {
+        "tag": "non_ip_ai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_ai.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "apple_intelligence",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_intelligence.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },  
+      {
+        "tag": "telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/telegram.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "ip_telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_telegram.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "cn_apple_cdn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/cn_apple_cdn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },   
+      {
+        "tag": "apple_cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_cn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "apple_services",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/apple_services.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "domainset_download",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domainset_download.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "game_download",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/game_download.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },    
+      {
+        "tag": "steam@cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/steam@cn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "category-games@cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/category-games@cn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "category-games",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/category-games.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      }, 
+      {
+        "tag": "microsoft_cdn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/microsoft_cdn.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },      
+      {
+        "tag": "microsoft",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/microsoft.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },         
+      {
+        "tag": "lan",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/lan.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "ip_lan",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_lan.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "domestic",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/domestic.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "non_ip_direct",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_direct.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "non_ip_global",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/non_ip_global.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "ip_domestic",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/ip_domestic.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "china_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/china_ip.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "alibaba_dns",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/alibaba.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "tencent_dns",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/tencent.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "bilibili_dns",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/bilibili.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "xiaomi_dns",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/xiaomi.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "bytedance",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/bytedance.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "hotspot_captive_portal",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/hostpot_captive_portal.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "lan_without_real_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/lan_without_real_ip.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "lan_with_realip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/lan_with_realip.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "always_realip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/dns/always_realip.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      },      
+      {
+        "tag": "geosite-gfw",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/geosite-gfw.srs",
+        "download_detour": "direct",
+        "update_interval": "24h"
+      }
+    ]
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_dns": true
+    }
+  }
+}
