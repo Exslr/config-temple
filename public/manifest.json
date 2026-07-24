@@ -75,15 +75,9 @@
         "type": "folder",
         "children": [
           {
-            "name": "ios",
-            "type": "folder",
-            "children": [
-              {
-                "name": "config.json",
-                "type": "file",
-                "path": "singbox/mobile/ios/config.json"
-              }
-            ]
+            "name": "config.json",
+            "type": "file",
+            "path": "singbox/mobile/config.json"
           }
         ]
       },
