@@ -66,6 +66,18 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
+  /* ===== iOS 26 Safari 液态玻璃适配 =====
+     ①画布向上下多画一段,橡皮筋拉出来的区域由它填满
+     ②html 显式设背景做兜底,并跟随主题
+     ③着色器把丝带在屏幕上缘淡出到基色,使边缘与 Safari 填充色一致
+     变量在桌面端恒为 0,桌面端渲染不变。 */
+  :root { --bleed-top: 0px; --bleed-bottom: 0px; }
+  @media (max-width: 767px) {
+    :root { --bleed-top: 140px; --bleed-bottom: 260px; }
+  }
+  html { background: #eef1f4; transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  html.is-dark { background: #262521; }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
     min-height: 100vh;
@@ -77,11 +89,21 @@
     position: relative;
   }
 
-  #bgCanvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+  #bgCanvas {
+    position: fixed; z-index: 0; display: block;
+    left: 0; width: 100%;
+    top: calc(-1 * var(--bleed-top));
+    height: calc(100% + var(--bleed-top) + var(--bleed-bottom));
+    height: calc(100lvh + var(--bleed-top) + var(--bleed-bottom));
+    transform: translateZ(0);
+  }
 
   /* 磨砂颗粒层,叠加在 WebGL 背景之上,制造哑光质感 */
   .grain {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    position: fixed; z-index: 1; pointer-events: none;
+    left: 0; width: 100%;
+    top: calc(-1 * var(--bleed-top));
+    height: calc(100% + var(--bleed-top) + var(--bleed-bottom));
     opacity: var(--grain-op);
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -409,11 +431,7 @@
   #homeView { display: block; }
 
   @media (max-width: 767px) {
-    /* iOS Safari 底部工具栏是浮动的,不占页面空间。
-       这里为内容与侧边栏垫出被工具栏遮住的高度,保证最后一行能完整滚出来。
-       仅移动端生效,桌面端不受影响。 */
     .container { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-    .sidebar { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 
     .nav-links .nav-link { padding: 7px 9px; font-size: 11.5px; }
     .navbar-brand-text { display: none; }
@@ -603,10 +621,20 @@
       const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
       if (!gl) { canvas.style.display = 'none'; return; }
 
+      // 着色器与 uniform 变量在下方才声明,初始化完成前不能调用 draw()
+      let ready = false;
+
+      // 只在尺寸真的变化时重建缓冲。iOS 滚动时地址栏收放会频繁触发 resize,
+      // 每次重建都会清空画布,配合定时器绘制就表现为闪烁。
       function resize() {
-        canvas.width = window.innerWidth * Math.min(devicePixelRatio || 1, 2);
-        canvas.height = window.innerHeight * Math.min(devicePixelRatio || 1, 2);
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const w = Math.round((canvas.offsetWidth || window.innerWidth) * dpr);
+        const h = Math.round((canvas.offsetHeight || window.innerHeight) * dpr);
+        if (w === canvas.width && h === canvas.height) return;
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        if (ready) draw();   // 重建后立刻补一帧,避免空白
       }
       window.addEventListener('resize', resize);
       resize();
@@ -620,6 +648,7 @@
         uniform vec2 uRes;
         uniform float uTime;
         uniform float uDark;
+        uniform vec2 uTopFade;  // x=屏幕上缘在画布中的偏移, y=淡出带宽(设备像素)
 
         vec3 metallicGold(float m, float sweep) {
           /* 淡淡的香槟金:整体饱和度和明度都调低,不再是浓郁的金属色 */
@@ -668,6 +697,12 @@
             col = mix(col, metal, band * 0.55);
           }
 
+          // 从屏幕上缘往下渐变到基色:让页面上边缘与 Safari 填充的颜色一致
+          if (uTopFade.y > 0.5) {
+            float d = (uRes.y - gl_FragCoord.y) - uTopFade.x;
+            col = mix(base, col, smoothstep(0.0, uTopFade.y, d));
+          }
+
           gl_FragColor = vec4(col, 1.0);
         }
       `;
@@ -696,6 +731,21 @@
       const uRes = gl.getUniformLocation(prog, 'uRes');
       const uTime = gl.getUniformLocation(prog, 'uTime');
       const uDark = gl.getUniformLocation(prog, 'uDark');
+      const uTopFade = gl.getUniformLocation(prog, 'uTopFade');
+
+      // 仅移动端启用;淡出带宽越大越柔和,金色被吃掉的也越多
+      const TOP_FADE_CSS = 170;
+      let fadeOffset = 0, fadeWidth = 0;
+      function updateFade() {
+        const on = window.matchMedia('(max-width: 767px)').matches;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const bleed = parseFloat(getComputedStyle(document.documentElement)
+          .getPropertyValue('--bleed-top')) || 0;
+        fadeOffset = on ? bleed * dpr : 0;
+        fadeWidth = on ? TOP_FADE_CSS * dpr : 0;
+      }
+      updateFade();
+      window.addEventListener('resize', updateFade);
 
       let darkVal = 0.0;
       window.setBgDark = function(isDark) { darkVal = isDark ? 1.0 : 0.0; };
@@ -708,6 +758,7 @@
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, t);
         gl.uniform1f(uDark, darkVal);
+        gl.uniform2f(uTopFade, fadeOffset, fadeWidth);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
@@ -732,6 +783,7 @@
         if (document.hidden) stopLoop(); else startLoop();
       });
 
+      ready = true;
       startLoop();
     })();
 
@@ -750,6 +802,7 @@
     }
     function applyTheme(light) {
       body.setAttribute('data-theme', light ? 'light' : 'dark');
+      document.documentElement.classList.toggle('is-dark', !light);
       icon.textContent = light ? '☀️' : '🌙';
       if (window.setBgDark) window.setBgDark(!light);
     }
