@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Exslr | Config Template for Surge</title>
   <link rel="icon" type="image/svg+xml" href="pic/favicon.svg">
 <style>
@@ -69,6 +69,7 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     color: var(--ink);
     background: var(--bg-0);
@@ -128,7 +129,7 @@
   body.pinned { --sw: 200px; }
 
   .navbar {
-    position: fixed; top: 0.6rem;
+    position: fixed; top: calc(0.6rem + env(safe-area-inset-top));
     left: 0.6rem; right: 0.6rem;
     z-index: 30;
     display: flex; align-items: center; gap: 0.6rem;
@@ -178,7 +179,7 @@
   }
 
   .sidebar {
-    position: fixed; top: 5.1rem; bottom: 1rem; left: 0.6rem;
+    position: fixed; top: calc(5.1rem + env(safe-area-inset-top)); bottom: calc(1rem + env(safe-area-inset-bottom)); left: 0.6rem;
     z-index: 30;
     width: var(--sw); border-radius: 24px; padding: 1.1rem 0.5rem;
     display: flex; flex-direction: column; gap: 4px;
@@ -246,7 +247,7 @@
   .main-shell { transition: margin-left 0.4s cubic-bezier(0.65,0,0.35,1); margin-left: 76px; }
   .main-shell.pinned-shell { margin-left: 216px; }
 
-  .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 8rem 1.5rem 3rem; }
+  .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: calc(8rem + env(safe-area-inset-top)) 1.5rem calc(3rem + env(safe-area-inset-bottom)); }
   .profile { text-align: center; margin-bottom: 3.4rem; }
   .avatar {
     width: 92px; height: 92px; margin: 0 auto 1.4rem; border-radius: 50%; overflow: hidden;
@@ -508,6 +509,12 @@
   #homeView { display: block; }
 
   @media (max-width: 767px) {
+    /* iOS Safari 底部工具栏是浮动的,不占页面空间。
+       这里为内容与侧边栏垫出被工具栏遮住的高度,保证最后一行能完整滚出来。
+       仅移动端生效,桌面端不受影响。 */
+    .container { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+    .sidebar { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
     .nav-links .nav-link { padding: 7px 9px; font-size: 11.5px; }
     .navbar-brand-text { display: none; }
 
