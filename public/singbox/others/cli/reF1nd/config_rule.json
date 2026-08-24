@@ -647,14 +647,6 @@
         "update_interval": "24h"
       },
       {
-        "tag": "geosite-cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geosite-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
         "tag": "geolocation-cn",
         "type": "remote",
         "format": "binary",
