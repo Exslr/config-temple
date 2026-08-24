@@ -391,19 +391,21 @@
         "outbound": "Proxy"
       },
       {
+        "action": "bypass",
         "rule_set": [
           "domestic",
           "non_ip_direct"
         ],
         "outbound": "direct"
       },
-      {"action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
-      { "rule_set": "lan", "outbound": "direct" },
-      { "rule_set": "geolocation-cn", "outbound": "direct" }, 
+      { "action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
+      { "action": "bypass", "rule_set": "lan", "outbound": "direct" },
+      { "action": "bypass", "rule_set": "geolocation-cn", "outbound": "direct" }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "rule_set": "ip_lan", "outbound": "direct" },
+      { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
       {
+        "action": "bypass",
         "rule_set": [
           "geoip-cn"
         ],
