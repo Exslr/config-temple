@@ -357,27 +357,21 @@
         "outbound": "Proxy"
       },
       {
-        "action": "route",
-        "rule_set": [
-          "non_ip_global"
-        ],
-        "outbound": "Proxy"
-      },    
-      { "rule_set": "lan", "outbound": "direct"},
-      {
         "rule_set": [
           "domestic",
-          "non_ip_direct",
-          "geolocation-cn"
+          "non_ip_direct"
         ],
         "outbound": "direct"
-      }, 
+      },
+      { "action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
+      { "rule_set": "lan", "outbound": "direct" },
+      { "rule_set": "geolocation-cn", "outbound": "direct" },
       { "action": "route", "rule_set": "ip_stream_us", "outbound": "美国节点" },
       { "action": "route", "rule_set": "ip_stream_hk", "outbound": "香港节点" },
       { "action": "route", "rule_set": "ip_stream_eu", "outbound": "欧洲节点" },
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "action": "bypass", "rule_set": "ip_lan", "outbound": "direct" },
+      { "rule_set": "ip_lan", "outbound": "direct" },
       {
         "rule_set": [
           "geoip-cn"
@@ -607,14 +601,6 @@
         "type": "remote",
         "format": "binary",
         "url": "https://ruleset.exslr.com/singbox/binary/route/china_ip.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "geosite-cn",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geosite-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
