@@ -1,15 +1,23 @@
 name: Update manifest.json
 
-# 只在 public/surge、public/singbox两个文件夹有变动时触发,
-# 避免改动 scripts/、.github/workflows/ 等其他文件时被无意义地触发。
-# manifest.json 本身的写入不在监听路径内,所以这个 workflow 不会自己触发自己,
-# 不存在死循环的风险。
+# 只在规则文件目录有变动时触发。manifest.json 本身不在监听路径内,
+# 所以这个 workflow 不会自己触发自己,没有死循环风险。
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/surge/**'
+      - 'public/singbox/**'
   workflow_dispatch:
 
 # 需要写权限才能把生成的 manifest.json 提交回仓库
 permissions:
   contents: write
+
+# 连续推送时只保留最后一次,避免两个 job 同时 push 撞车
+concurrency:
+  group: update-manifest
+  cancel-in-progress: true
 
 jobs:
   update-manifest:
@@ -17,8 +25,6 @@ jobs:
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: 设置 Python 环境
         uses: actions/setup-python@v5
@@ -28,14 +34,10 @@ jobs:
       - name: 运行扫描脚本,生成 public/manifest.json
         run: python3 scripts/generate_manifest.py
 
-      - name: 提交并推送 manifest.json(仅当有变化时)
+      - name: 提交并推送 manifest.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/manifest.json
-          if git diff --cached --quiet; then
-            echo "manifest.json 内容无变化,跳过提交"
-          else
-            git commit -m "chore: update manifest.json [skip ci]"
-            git push
-          fi
+          git commit -m "chore: update manifest.json [skip ci]"
+          git push
