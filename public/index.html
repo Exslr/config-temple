@@ -618,7 +618,10 @@
   </div>
 
   <script>
-    /* ================= WebGL 流动鎏金丝带背景 ================= */
+    /* ================= 静态鎏金丝带背景 =================
+       不再逐帧渲染:丝带的条数与形态由 .exslr.com 域下的 bgr cookie 决定,
+       首次访问随机生成并写入,index / config / ruleset 三站共用同一组。
+       只在初始化、resize、主题切换这三个时机各绘制一帧。 */
     (function() {
       const canvas = document.getElementById('bgCanvas');
       const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
@@ -627,8 +630,69 @@
       // 着色器与 uniform 变量在下方才声明,初始化完成前不能调用 draw()
       let ready = false;
 
+      // ---------- cookie: 只存 条数 + 种子,其余参数由种子确定性还原 ----------
+      function getBgCookie() {
+        const m = document.cookie.match(/(?:^|;\s*)bgr=([^;]*)/);
+        if (!m) return null;
+        const parts = m[1].split('|');
+        const c = parseInt(parts[0], 10);
+        const s = parseInt(parts[1], 10);
+        if (!(c === 3 || c === 4) || !isFinite(s)) return null;
+        return { count: c, seed: s >>> 0 };
+      }
+      function setBgCookie(count, seed) {
+        document.cookie = 'bgr=' + count + '|' + seed +
+          '; domain=.exslr.com; path=/; max-age=2592000; SameSite=Lax; Secure';
+      }
+
+      // mulberry32:同一种子永远产出同一串数,用来还原全部丝带参数
+      function mulberry32(a) {
+        return function() {
+          a |= 0; a = a + 0x6D2B79F5 | 0;
+          let t = Math.imul(a ^ a >>> 15, 1 | a);
+          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+
+      let cfg = getBgCookie();
+      if (!cfg) {
+        cfg = {
+          count: Math.random() < 0.5 ? 3 : 4,
+          seed: (Math.random() * 4294967296) >>> 0
+        };
+        setBgCookie(cfg.count, cfg.seed);
+      }
+
+      // ---------- 生成丝带参数(分层采样,避免重叠或挤在一角) ----------
+      const RIB_COUNT = cfg.count;
+      const ribA = new Float32Array(16);   // (freq, ky, phase, amp)
+      const ribB = new Float32Array(16);   // (bandLo, bandHi, sweepPhase, sweepFreq)
+      const warpSeed = new Float32Array(3);
+      (function buildRibbons() {
+        const rnd = mulberry32(cfg.seed);
+        const R = function(lo, hi) { return lo + rnd() * (hi - lo); };
+        const TAU = Math.PI * 2;
+        const slot = TAU / RIB_COUNT;                       // 相位分层:每条独占一段
+        const fLo = 1.2, fSpan = (2.6 - 1.2) / RIB_COUNT;   // 疏密分层:保证最小间距
+        for (let i = 0; i < RIB_COUNT; i++) {
+          const bandLo = R(0.66, 0.76);
+          ribA[i*4]     = fLo + fSpan * i + R(0, fSpan * 0.85);  // freq  疏密
+          ribA[i*4 + 1] = R(0.6, 1.6);                           // ky    角度(收敛,大致同向)
+          ribA[i*4 + 2] = slot * (i + 0.5) + R(-0.4, 0.4) * slot;// phase 位置
+          ribA[i*4 + 3] = R(0.40, 0.65);                         // amp   明暗
+          ribB[i*4]     = bandLo;                                // 带宽下沿
+          ribB[i*4 + 1] = bandLo + R(0.14, 0.22);                // 带宽上沿
+          ribB[i*4 + 2] = R(0, TAU);                             // 高光相位
+          ribB[i*4 + 3] = R(1.6, 2.8);                           // 高光频率
+        }
+        warpSeed[0] = R(0, TAU);
+        warpSeed[1] = R(0, TAU);
+        warpSeed[2] = R(0, TAU);
+      })();
+
       // 只在尺寸真的变化时重建缓冲。iOS 滚动时地址栏收放会频繁触发 resize,
-      // 每次重建都会清空画布,配合定时器绘制就表现为闪烁。
+      // 每次重建都会清空画布,所以重建后必须补一帧。
       function resize() {
         const dpr = Math.min(devicePixelRatio || 1, 2);
         const w = Math.round((canvas.offsetWidth || window.innerWidth) * dpr);
@@ -649,9 +713,12 @@
       const fsSource = `
         precision highp float;
         uniform vec2 uRes;
-        uniform float uTime;
         uniform float uDark;
         uniform vec2 uTopFade;  // x=屏幕上缘在画布中的偏移, y=淡出带宽(设备像素)
+        uniform float uCount;   // 实际启用的丝带条数 3.0 或 4.0
+        uniform vec4 uRibA[4];  // freq, ky, phase, amp
+        uniform vec4 uRibB[4];  // bandLo, bandHi, sweepPhase, sweepFreq
+        uniform vec3 uWarp;     // 整体扭曲场的三个相位
 
         vec3 metallicGold(float m, float sweep) {
           /* 淡淡的香槟金:整体饱和度和明度都调低,不再是浓郁的金属色 */
@@ -668,12 +735,11 @@
           vec2 uv = gl_FragCoord.xy / uRes.xy;
           float asp = uRes.x / uRes.y;
           uv.x *= asp;
-          float t = uTime;
 
           vec2 p = uv * 1.6;
-          float warp = sin(p.y*1.3 + t*0.22)*0.35 + sin(p.x*0.9 - t*0.17)*0.3;
+          float warp = sin(p.y*1.3 + uWarp.x)*0.35 + sin(p.x*0.9 + uWarp.y)*0.3;
           p.x += warp;
-          p.y += sin(p.x*0.8 + t*0.15)*0.25;
+          p.y += sin(p.x*0.8 + uWarp.z)*0.25;
 
           /* 偏暖深灰,不用中性灰也不用纯黑 */
           vec3 coolWhite = vec3(0.935, 0.945, 0.955);
@@ -681,23 +747,20 @@
           vec3 base = mix(coolWhite, warmGray, uDark);
           vec3 col = base;
 
-          /* 丝带数量从 4 层减少到 2 层,画面更疏朗;
-             混合强度也调低(0.92 → 0.55),让淡金色半透叠加在底色上,
-             而不是完全覆盖 */
-          for (int i = 0; i < 2; i++) {
-            float fi = float(i);
-            float freq = 1.6 + fi*0.9;
-            float speed = 0.12 + fi*0.05;
-            float phase = fi*2.4;
-            float wave = sin(p.x*freq + p.y*1.1 + t*speed + phase);
-            wave = wave*0.5 + 0.5;
-            float band = smoothstep(0.72, 0.90, wave) - smoothstep(0.90, 0.99, wave);
+          /* GLSL ES 1.0 要求循环上界为常量,多余的用 uCount 提前跳出。
+             混合强度沿用逐条随机的 amp(0.40~0.65),让淡金色半透叠加在底色上 */
+          for (int i = 0; i < 4; i++) {
+            if (float(i) >= uCount) break;
+            vec4 A = uRibA[i];
+            vec4 B = uRibB[i];
+            float bandTop = min(B.y + (B.y - B.x) * 0.5, 0.999);
+            float wave = sin(p.x*A.x + p.y*A.y + A.z) * 0.5 + 0.5;
+            float band = smoothstep(B.x, B.y, wave) - smoothstep(B.y, bandTop, wave);
             band = clamp(band, 0.0, 1.0);
-            float m = clamp((wave-0.72)/0.27, 0.0, 1.0);
-            float sweepPos = sin((p.x+p.y)*2.2 - t*0.9 + fi*2.8) * 0.5 + 0.5;
+            float m = clamp((wave - B.x) / max(bandTop - B.x, 0.001), 0.0, 1.0);
+            float sweepPos = sin((p.x + p.y) * B.w + B.z) * 0.5 + 0.5;
             float sweep = pow(sweepPos, 8.0);
-            vec3 metal = metallicGold(m, sweep);
-            col = mix(col, metal, band * 0.55);
+            col = mix(col, metallicGold(m, sweep), band * A.w);
           }
 
           // 从屏幕上缘往下渐变到基色:让页面上边缘与 Safari 填充的颜色一致
@@ -732,9 +795,18 @@
       gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
       const uRes = gl.getUniformLocation(prog, 'uRes');
-      const uTime = gl.getUniformLocation(prog, 'uTime');
       const uDark = gl.getUniformLocation(prog, 'uDark');
       const uTopFade = gl.getUniformLocation(prog, 'uTopFade');
+      const uCount = gl.getUniformLocation(prog, 'uCount');
+      const uRibA = gl.getUniformLocation(prog, 'uRibA[0]');
+      const uRibB = gl.getUniformLocation(prog, 'uRibB[0]');
+      const uWarp = gl.getUniformLocation(prog, 'uWarp');
+
+      // 丝带参数是常量,只上传一次
+      gl.uniform1f(uCount, RIB_COUNT);
+      gl.uniform4fv(uRibA, ribA);
+      gl.uniform4fv(uRibB, ribB);
+      gl.uniform3fv(uWarp, warpSeed);
 
       // 仅移动端启用;淡出带宽越大越柔和,金色被吃掉的也越多
       const TOP_FADE_CSS = 170;
@@ -748,46 +820,24 @@
         fadeWidth = on ? TOP_FADE_CSS * dpr : 0;
       }
       updateFade();
-      window.addEventListener('resize', updateFade);
+      window.addEventListener('resize', function() { updateFade(); if (ready) draw(); });
 
       let darkVal = 0.0;
-      window.setBgDark = function(isDark) { darkVal = isDark ? 1.0 : 0.0; };
-
-      // 累计"实际播放时长":后台暂停期间不计时,回到前台不会跳帧
-      let elapsed = 0, segStart = performance.now();
+      // 主题切换后自行补一帧,applyTheme() 无需改动
+      window.setBgDark = function(isDark) {
+        darkVal = isDark ? 1.0 : 0.0;
+        if (ready) draw();
+      };
 
       function draw() {
-        const t = (elapsed + (performance.now() - segStart)) / 1000;
         gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, t);
         gl.uniform1f(uDark, darkVal);
         gl.uniform2f(uTopFade, fadeOffset, fadeWidth);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
-      // 30fps:整除 60Hz,帧距均匀;丝带流动很慢,观感与 60fps 基本一致
-      const INTERVAL = 1000 / 30;
-      let timer = null;
-
-      function startLoop() {
-        if (timer !== null) return;
-        segStart = performance.now();
-        timer = setInterval(draw, INTERVAL);
-      }
-      function stopLoop() {
-        if (timer === null) return;
-        clearInterval(timer);
-        timer = null;
-        elapsed += performance.now() - segStart;
-      }
-
-      // 页面切到后台时停掉定时器,回来再继续
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopLoop(); else startLoop();
-      });
-
       ready = true;
-      startLoop();
+      draw();
     })();
 
     /* ================= 交互逻辑 ================= */
