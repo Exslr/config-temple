@@ -21,6 +21,7 @@ mobile/ios、desktop/mac、tv/tvos 这些子层级会被自动扫描进去。
 
 import json
 import os
+from datetime import datetime, timezone
 
 PUBLIC_DIR = "public"
 TARGET_FOLDERS = ["surge", "singbox"]
@@ -59,7 +60,15 @@ def build_tree(abs_path: str, rel_path: str) -> dict:
 
 
 def main():
-    manifest = {}
+    # generated 放在顶层,前端页脚的「最后更新」读的就是它。
+    # 用 UTC 的 ISO 8601,前端会自己转成 AWST 显示。
+    # 注意:每次运行这个值都会变,所以 workflow 里判断"有无变化"时
+    # 不能只看 manifest.json 是否改动 —— 见 workflow 里的说明。
+    manifest = {
+        "generated": datetime.now(timezone.utc)
+                             .isoformat(timespec="seconds")
+                             .replace("+00:00", "Z"),
+    }
 
     for folder in TARGET_FOLDERS:
         abs_folder = os.path.join(PUBLIC_DIR, folder)
