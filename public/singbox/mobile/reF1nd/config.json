@@ -404,17 +404,10 @@
       },
       { "action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
       { "rule_set": "lan", "outbound": "direct" },
-      { "rule_set": "geolocation-cn", "outbound": "direct" }, 
+      { "action": "route", "rule_set": "geolocation-!cn", "outbound": "Proxy" }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Proxy" },
       { "action": "route", "rule_set": "ip_telegram", "outbound": "Proxy" },
-      { "rule_set": "ip_lan", "outbound": "direct" },
-      {
-        "action": "route",
-        "rule_set": [
-          "geosite-gfw"
-        ],
-        "outbound": "Proxy"
-      },
+      { "rule_set": "ip_lan", "outbound": "direct" }
     ],
     "rule_set": [
       {
@@ -722,18 +715,10 @@
         "update_interval": "24h"
       },
       {
-        "tag": "geolocation-cn",
+        "tag": "geolocation-!cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "tag": "geosite-gfw",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://ruleset.exslr.com/singbox/binary/route/geosite-gfw.srs",
+        "url": "https://ruleset.exslr.com/singbox/binary/route/geolocation-!cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }
