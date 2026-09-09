@@ -391,7 +391,7 @@
         ],
         "outbound": "direct"
       },
-      {"action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
+      { "action": "route", "rule_set": "non_ip_global", "outbound": "Proxy" },    
       { "rule_set": "lan", "outbound": "direct" },
       { "rule_set": "geolocation-cn", "outbound": "direct" }, 
       { "action": "route", "rule_set": "ip_stream", "outbound": "Streaming" },
