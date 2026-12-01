@@ -4,6 +4,12 @@
     "timestamp": true,
     "output": "./sing-box.log"
   },
+  "http_clients": [
+    {
+      "tag": "download",
+      "detour": "direct"
+    }
+  ],
   "dns": {
     "servers": [
       {
@@ -26,17 +32,23 @@
       {
         "type": "fakeip",
         "tag": "fakeip",
-        "inet4_range": "198.18.0.0/15"
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
       }
     ],
     "rules": [
+      {
+        "clash_mode": "direct",
+        "server": "dns_ali"
+      },
       {
         "clash_mode": "Proxy",
         "server": "dns_proxy"
       },
       {
         "query_type": [
-          "A"
+          "A",
+          "AAAA"
         ],
         "server": "fakeip"
       }
@@ -55,8 +67,9 @@
   ],
   "outbounds": [
     {
-        "type": "direct",
-        "tag": "direct"
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns_ali"
     },
     {
       "type": "selector",
@@ -67,12 +80,34 @@
         "example 02"
       ]
     },
-    {"tag": "example 01", "type": "anytls", "min_idle_session": "你的节点信息", "server": "你的节点信息", "server_port": "你的节点信息", "password": "你的节点信息", "tls": { "enabled": "你的节点信息", "server_name": "你的节点信息", "insecure": "你的节点信息" } },
-    { "tag": "example 02", "type":"snell", "server":"你的节点信息", "server_port": "你的节点信息", "psk":"你的节点信息", "tcp_fast_open":true, "reuse": true, "detour": "如果需要可以链式代理指定节点"}
+    {
+      "tag": "example 01",
+      "type": "anytls",
+      "min_idle_session": "你的节点信息",
+      "server": "你的节点信息",
+      "server_port": "你的节点信息",
+      "password": "你的节点信息",
+      "tls": {
+        "enabled": "你的节点信息",
+        "server_name": "你的节点信息",
+        "insecure": "你的节点信息"
+      }
+    },
+    {
+      "tag": "example 02",
+      "type": "snell",
+      "server": "你的节点信息",
+      "server_port": "你的节点信息",
+      "psk": "你的节点信息",
+      "tcp_fast_open": true,
+      "reuse": true,
+      "detour": "如果需要可以链式代理指定节点"
+    }
   ],
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "dns_ali",
+    "default_http_client": "download",
     "final": "Proxy",
     "rules": [
       {
