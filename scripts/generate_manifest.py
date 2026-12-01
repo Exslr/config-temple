@@ -23,8 +23,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-PUBLIC_DIR = "public"
-TARGET_FOLDERS = ["surge", "singbox"]
+TARGET_FOLDERS = ["surge", "singbox", "mihomo"]
 
 IGNORE_FILES = {".DS_Store", ".gitkeep"}
 
@@ -71,14 +70,14 @@ def main():
     }
 
     for folder in TARGET_FOLDERS:
-        abs_folder = os.path.join(PUBLIC_DIR, folder)
+        abs_folder = os.path.join(folder)
         if not os.path.isdir(abs_folder):
             print(f"[警告] 找不到目录: {abs_folder},该分类将写入空 children")
             manifest[folder] = {"name": folder, "type": "folder", "children": []}
             continue
         manifest[folder] = build_tree(abs_folder, folder)
 
-    output_path = os.path.join(PUBLIC_DIR, "manifest.json")
+    output_path = os.path.join("manifest.json")
     with open(output_path, "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2)
 
